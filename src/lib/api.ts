@@ -16,6 +16,13 @@ export function setMemoryAdminToken(token: string | null) {
   memoryAdminToken = token;
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+
+function resolveApiUrl(url: string): string {
+  if (!API_BASE || /^https?:\/\//i.test(url)) return url;
+  return `${API_BASE}${url.startsWith('/') ? url : `/${url}`}`;
+}
+
 async function apiRequest<T>(
   url: string,
   options: RequestInit = {},
@@ -31,7 +38,7 @@ async function apiRequest<T>(
       headers.set('Authorization', `Bearer ${memoryAdminToken}`);
     }
   }
-  const response = await fetch(url, {
+  const response = await fetch(resolveApiUrl(url), {
     ...options,
     headers,
     credentials: 'include',
