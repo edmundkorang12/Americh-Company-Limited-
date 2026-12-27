@@ -37,10 +37,13 @@ async function apiRequest<T>(
     credentials: 'include',
   });
   const text = await response.text();
+  const contentType = response.headers.get('content-type') || '';
   let data: unknown = null;
+  let parsedJson = false;
   if (text) {
     try {
       data = JSON.parse(text);
+      parsedJson = true;
     } catch {
       data = null;
     }
@@ -51,6 +54,13 @@ async function apiRequest<T>(
         ? (data as { error: string }).error
         : `Request failed (${response.status})`;
     const error = new Error(errMsg) as Error & { status?: number };
+    error.status = response.status;
+    throw error;
+  }
+  if (response.status !== 204 && (!text || !parsedJson || !contentType.toLowerCase().includes('application/json'))) {
+    const error = new Error('API endpoint returned an unexpected non-JSON response.') as Error & {
+      status?: number;
+    };
     error.status = response.status;
     throw error;
   }

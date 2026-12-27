@@ -9,6 +9,7 @@ import { api } from './lib/api.ts';
 import { RouterProvider, useRouter } from './lib/router.tsx';
 import type { SiteSettings } from './types/index.ts';
 import { PublicLayout } from './components/layout/PublicLayout.tsx';
+import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { PropertiesPage } from './pages/PropertiesPage.tsx';
 import { PropertyDetailPage } from './pages/PropertyDetailPage.tsx';
@@ -55,7 +56,11 @@ function AppShell() {
   useEffect(() => {
     api
       .getSettings()
-      .then((res) => setSettings(res))
+      .then((res) => {
+        if (res && typeof res === 'object' && 'businessName' in res && typeof res.businessName === 'string') {
+          setSettings({ ...DEFAULT_SETTINGS, ...res });
+        }
+      })
       .catch(() => {});
   }, []);
 
@@ -203,10 +208,12 @@ function AppShell() {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <RouterProvider>
-        <AppShell />
-      </RouterProvider>
-    </MotionConfig>
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <RouterProvider>
+          <AppShell />
+        </RouterProvider>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }

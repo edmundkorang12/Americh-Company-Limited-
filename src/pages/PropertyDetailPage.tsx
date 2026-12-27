@@ -52,8 +52,12 @@ export function PropertyDetailPage({ slug, settings }: PropertyDetailPageProps) 
       .getPropertyBySlug(slug)
       .then((res) => {
         if (!active) return;
+        if (!res?.property || typeof res.property !== 'object') {
+          setNotFound(true);
+          return;
+        }
         setProperty(res.property);
-        setSimilar(res.similar);
+        setSimilar(Array.isArray(res.similar) ? res.similar : []);
         setInqMessage(
           `Hello Americh Co. Ltd, I would like further information about "${res.property.title}" in ${res.property.location}.`
         );

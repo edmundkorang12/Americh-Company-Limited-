@@ -79,9 +79,9 @@ export function HomePage({ settings }: HomePageProps) {
     ])
       .then(([propRes, srvRes, testRes]) => {
         if (!active) return;
-        setFeatured(propRes.items);
-        setServices(srvRes);
-        setTestimonials(testRes);
+        setFeatured(Array.isArray(propRes?.items) ? propRes.items : []);
+        setServices(Array.isArray(srvRes) ? srvRes : []);
+        setTestimonials(Array.isArray(testRes) ? testRes : []);
       })
       .catch(() => {})
       .finally(() => {

@@ -32,10 +32,11 @@ export function InvestmentsPage({ settings }: InvestmentsPageProps) {
     api
       .getProperties({ limit: 6 })
       .then((res) => {
-        const focused = res.items.filter(
+        const list = Array.isArray(res?.items) ? res.items : [];
+        const focused = list.filter(
           (p) => p.category === 'Land' || p.category === 'Commercial' || p.featured
         );
-        setOpportunities((focused.length > 0 ? focused : res.items).slice(0, 3));
+        setOpportunities((focused.length > 0 ? focused : list).slice(0, 3));
       })
       .catch(() => {})
       .finally(() => setLoading(false));

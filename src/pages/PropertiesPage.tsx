@@ -77,10 +77,10 @@ export function PropertiesPage() {
       })
       .then((res) => {
         if (!active) return;
-        setItems(res.items);
-        setTotal(res.total);
-        setTotalPages(res.totalPages);
-        setLocations(res.locations);
+        setItems(Array.isArray(res?.items) ? res.items : []);
+        setTotal(typeof res?.total === 'number' ? res.total : 0);
+        setTotalPages(typeof res?.totalPages === 'number' && res.totalPages > 0 ? res.totalPages : 1);
+        setLocations(Array.isArray(res?.locations) ? res.locations : []);
       })
       .catch((err: unknown) => {
         if (!active) return;

@@ -18,7 +18,7 @@ export function ServicesPage() {
     );
     api
       .getServices()
-      .then((res) => setServices(res))
+      .then((res) => setServices(Array.isArray(res) ? res : []))
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);

@@ -49,7 +49,7 @@ export function InspectionPage({ settings }: InspectionPageProps) {
     );
     api
       .getProperties({ limit: 50 })
-      .then((res) => setProperties(res.items))
+      .then((res) => setProperties(Array.isArray(res?.items) ? res.items : []))
       .catch(() => {});
   }, []);
 
