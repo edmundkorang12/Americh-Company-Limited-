@@ -1,0 +1,245 @@
+import type {
+  AdminAuthStatus,
+  AdminStats,
+  InspectionRequest,
+  Inquiry,
+  Property,
+  ServiceItem,
+  SiteSettings,
+  Testimonial,
+} from '../types/index.ts';
+
+// Hold optional bearer token strictly in JS memory (never localStorage/sessionStorage)
+let memoryAdminToken: string | null = null;
+
+export function setMemoryAdminToken(token: string | null) {
+  memoryAdminToken = token;
+}
+
+async function apiRequest<T>(
+  url: string,
+  options: RequestInit = {},
+  isAdmin = false
+): Promise<T> {
+  const headers = new Headers(options.headers);
+  if (!(options.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+  if (isAdmin) {
+    headers.set('X-Requested-With', 'AmerichAdmin');
+    if (memoryAdminToken) {
+      headers.set('Authorization', `Bearer ${memoryAdminToken}`);
+    }
+  }
+  const response = await fetch(url, {
+    ...options,
+    headers,
+    credentials: 'include',
+  });
+  const text = await response.text();
+  let data: unknown = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = null;
+    }
+  }
+  if (!response.ok) {
+    const errMsg =
+      data && typeof data === 'object' && 'error' in data && typeof (data as { error: unknown }).error === 'string'
+        ? (data as { error: string }).error
+        : `Request failed (${response.status})`;
+    const error = new Error(errMsg) as Error & { status?: number };
+    error.status = response.status;
+    throw error;
+  }
+  return data as T;
+}
+
+export interface PropertyListResponse {
+  items: Property[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  locations: string[];
+}
+
+export const api = {
+  getSettings: () => apiRequest<SiteSettings>('/api/settings'),
+  getServices: () => apiRequest<ServiceItem[]>('/api/services'),
+  getTestimonials: () => apiRequest<Testimonial[]>('/api/testimonials'),
+  getProperties: (params: Record<string, string | number | boolean | undefined> = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== '' && v !== 'All') {
+        qs.set(k, String(v));
+      }
+    });
+    return apiRequest<PropertyListResponse>(`/api/properties?${qs.toString()}`);
+  },
+  getPropertyBySlug: (slug: string) =>
+    apiRequest<{ property: Property; similar: Property[] }>(
+      `/api/properties/${encodeURIComponent(slug)}`
+    ),
+  submitInquiry: (payload: {
+    name: string;
+    phone: string;
+    email?: string;
+    propertyId?: string | null;
+    propertyTitle?: string | null;
+    category: string;
+    message: string;
+  }) =>
+    apiRequest<{ inquiry: Inquiry }>('/api/inquiries', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  submitInspection: (payload: {
+    name: string;
+    phone: string;
+    email?: string;
+    propertyId?: string | null;
+    propertyTitle?: string | null;
+    preferredDate: string;
+    preferredTime: string;
+    message?: string;
+  }) =>
+    apiRequest<{ inspection: InspectionRequest }>('/api/inspections', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  // Admin auth
+  adminAuthStatus: () => apiRequest<AdminAuthStatus>('/api/admin/auth/status', {}, true),
+  adminSetup: (password: string) =>
+    apiRequest<{ authenticated: boolean; token: string }>(
+      '/api/admin/auth/setup',
+      { method: 'POST', body: JSON.stringify({ password }) },
+      true
+    ),
+  adminLogin: (password: string) =>
+    apiRequest<{ authenticated: boolean; token: string }>(
+      '/api/admin/auth/login',
+      { method: 'POST', body: JSON.stringify({ password }) },
+      true
+    ),
+  adminLogout: () =>
+    apiRequest<{ ok: boolean }>('/api/admin/auth/logout', { method: 'POST' }, true),
+
+  // Admin data
+  adminOverview: () =>
+    apiRequest<{
+      stats: AdminStats;
+      recentProperties: Property[];
+      recentInquiries: Inquiry[];
+      recentInspections: InspectionRequest[];
+    }>('/api/admin/overview', {}, true),
+  adminListProperties: (params: { search?: string; status?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.search) qs.set('search', params.search);
+    if (params.status && params.status !== 'All') qs.set('status', params.status);
+    return apiRequest<Property[]>(`/api/admin/properties?${qs.toString()}`, {}, true);
+  },
+  adminGetProperty: (id: string) =>
+    apiRequest<Property>(`/api/admin/properties/${encodeURIComponent(id)}`, {}, true),
+  adminCreateProperty: (payload: Partial<Property>) =>
+    apiRequest<Property>(
+      '/api/admin/properties',
+      { method: 'POST', body: JSON.stringify(payload) },
+      true
+    ),
+  adminUpdateProperty: (id: string, payload: Partial<Property>) =>
+    apiRequest<Property>(
+      `/api/admin/properties/${encodeURIComponent(id)}`,
+      { method: 'PUT', body: JSON.stringify(payload) },
+      true
+    ),
+  adminTogglePropertyFlags: (
+    id: string,
+    payload: { published?: boolean; featured?: boolean }
+  ) =>
+    apiRequest<Property>(
+      `/api/admin/properties/${encodeURIComponent(id)}/flags`,
+      { method: 'PATCH', body: JSON.stringify(payload) },
+      true
+    ),
+  adminDeleteProperty: (id: string) =>
+    apiRequest<{ ok: boolean }>(
+      `/api/admin/properties/${encodeURIComponent(id)}`,
+      { method: 'DELETE' },
+      true
+    ),
+  adminUploadImages: (files: File[]) => {
+    const form = new FormData();
+    files.forEach((f) => form.append('images', f));
+    return apiRequest<{ files: { path: string; alt: string; originalName: string }[] }>(
+      '/api/admin/uploads',
+      { method: 'POST', body: form },
+      true
+    );
+  },
+  adminListInquiries: (params: { search?: string; status?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.search) qs.set('search', params.search);
+    if (params.status && params.status !== 'All') qs.set('status', params.status);
+    return apiRequest<Inquiry[]>(`/api/admin/inquiries?${qs.toString()}`, {}, true);
+  },
+  adminUpdateInquiry: (id: string, status: Inquiry['status']) =>
+    apiRequest<Inquiry>(
+      `/api/admin/inquiries/${encodeURIComponent(id)}`,
+      { method: 'PATCH', body: JSON.stringify({ status }) },
+      true
+    ),
+  adminDeleteInquiry: (id: string) =>
+    apiRequest<{ ok: boolean }>(
+      `/api/admin/inquiries/${encodeURIComponent(id)}`,
+      { method: 'DELETE' },
+      true
+    ),
+  adminListInspections: (status?: string) => {
+    const qs = new URLSearchParams();
+    if (status && status !== 'All') qs.set('status', status);
+    return apiRequest<InspectionRequest[]>(
+      `/api/admin/inspections?${qs.toString()}`,
+      {},
+      true
+    );
+  },
+  adminUpdateInspection: (
+    id: string,
+    payload: { status?: InspectionRequest['status']; adminNotes?: string }
+  ) =>
+    apiRequest<InspectionRequest>(
+      `/api/admin/inspections/${encodeURIComponent(id)}`,
+      { method: 'PATCH', body: JSON.stringify(payload) },
+      true
+    ),
+  adminDeleteInspection: (id: string) =>
+    apiRequest<{ ok: boolean }>(
+      `/api/admin/inspections/${encodeURIComponent(id)}`,
+      { method: 'DELETE' },
+      true
+    ),
+  adminListTestimonials: () =>
+    apiRequest<Testimonial[]>('/api/admin/testimonials', {}, true),
+  adminCreateTestimonial: (payload: Omit<Testimonial, 'id' | 'createdAt'>) =>
+    apiRequest<Testimonial>(
+      '/api/admin/testimonials',
+      { method: 'POST', body: JSON.stringify(payload) },
+      true
+    ),
+  adminDeleteTestimonial: (id: string) =>
+    apiRequest<{ ok: boolean }>(
+      `/api/admin/testimonials/${encodeURIComponent(id)}`,
+      { method: 'DELETE' },
+      true
+    ),
+  adminUpdateSettings: (payload: Omit<SiteSettings, 'updatedAt'>) =>
+    apiRequest<SiteSettings>(
+      '/api/admin/settings',
+      { method: 'PUT', body: JSON.stringify(payload) },
+      true
+    ),
+};

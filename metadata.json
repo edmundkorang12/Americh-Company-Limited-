@@ -1,0 +1,6 @@
+{
+  "name": "Americh Co. Ltd",
+  "description": "Trusted real estate partner in Ghana for secure property investments, residential & commercial sales, leasing, management, and advisory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "slug": "sample-cantonments-contemporary-villa",
+      "title": "Cantonments Contemporary Villa (Sample)",
+      "category": "Houses",
+      "transactionType": "Sale",
+      "price": 11200000,
+      "currency": "GHS",
+      "location": "Cantonments, Accra",
+      "region": "Greater Accra",
+      "description": "Illustrative sample listing representing a five-bedroom detached tropical-modern residence designed around sunlit courtyards, deep teak overhangs, and a lap pool terrace. Replace or edit this sample record inside the admin dashboard when publishing live inventory.",
+      "bedrooms": 5,
+      "bathrooms": 6,
+      "landSize": "0.25 acre",
+      "buildingSize": "540 sqm",
+      "amenities": [
+        "Swimming Pool",
+        "Backup Generator",
+        "Security Post",
+        "Fitted Kitchen",
+        "Staff Quarters",
+        "Landscaped Courtyard"
+      ],
+      "status": "Available",
+      "verificationStatus": "Pending Review",
+      "featured": true,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "af32dc68-5842-4089-853b-b017890bf310",
+          "propertyId": "10000000-0000-4000-8000-000000000001",
+          "path": "/src/assets/images/prop_cantonments_villa_1798306520381.jpg",
+          "alt": "Contemporary detached villa exterior with lap pool and teak overhangs",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        },
+        {
+          "id": "d8fc49a1-aed9-4b4f-bd5b-370c18bb16a2",
+          "propertyId": "10000000-0000-4000-8000-000000000001",
+          "path": "/src/assets/images/prop_airport_penthouse_1798306519923.jpg",
+          "alt": "Sunlit modern living room interior with travertine floors",
+          "sortOrder": 1,
+          "isPrimary": false,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        },
+        {
+          "id": "5321450a-992a-4951-b94e-9359c9f2aa06",
+          "propertyId": "10000000-0000-4000-8000-000000000001",
+          "path": "/src/assets/images/hero_accra_residence_1798306519220.jpg",
+          "alt": "Twilight architectural exterior terrace perspective",
+          "sortOrder": 2,
+          "isPrimary": false,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-11-10T09:00:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "slug": "sample-airport-residential-sky-residence",
+      "title": "Airport Residential Sky Residence (Sample)",
+      "category": "Apartments",
+      "transactionType": "Sale",
+      "price": 5400000,
+      "currency": "GHS",
+      "location": "Airport Residential, Accra",
+      "region": "Greater Accra",
+      "description": "Illustrative sample listing showcasing an executive three-bedroom apartment with panoramic glazing, warm travertine stone floors, bespoke oak joinery, and quiet residential positioning near diplomatic corridors and Kotoka International Airport.",
+      "bedrooms": 3,
+      "bathrooms": 4,
+      "landSize": null,
+      "buildingSize": "285 sqm",
+      "amenities": [
+        "Elevator Access",
+        "Reception Concierge",
+        "Underground Parking",
+        "Fitness Suite",
+        "Air Conditioning",
+        "Standby Power"
+      ],
+      "status": "Available",
+      "verificationStatus": "Pending Review",
+      "featured": true,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "892765fa-6602-41b8-ac88-5e3999ef5d9c",
+          "propertyId": "10000000-0000-4000-8000-000000000002",
+          "path": "/src/assets/images/prop_airport_penthouse_1798306519923.jpg",
+          "alt": "Executive apartment living area with floor-to-ceiling windows",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        },
+        {
+          "id": "9891cb24-b57b-4168-ba8a-30d5ce37d584",
+          "propertyId": "10000000-0000-4000-8000-000000000002",
+          "path": "/src/assets/images/hero_accra_residence_1798306519220.jpg",
+          "alt": "Evening architectural view of luxury terrace and pool",
+          "sortOrder": 1,
+          "isPrimary": false,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-11-14T10:30:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "slug": "sample-osu-commercial-office-plaza",
+      "title": "Osu Commercial Office Plaza (Sample)",
+      "category": "Commercial",
+      "transactionType": "Lease",
+      "price": 245000,
+      "currency": "GHS",
+      "location": "Osu, Accra",
+      "region": "Greater Accra",
+      "description": "Illustrative sample listing depicting a mid-rise travertine and glass commercial property suited for corporate headquarters, professional firms, or flagship ground-floor retail along a high-visibility commercial corridor.",
+      "bedrooms": null,
+      "bathrooms": 6,
+      "landSize": "0.40 acre",
+      "buildingSize": "1,800 sqm",
+      "amenities": [
+        "Curtain Wall Glazing",
+        "Dedicated Parking",
+        "Backup Generator",
+        "Fiber Connectivity Ready",
+        "Pedestrian Plaza",
+        "Access Control"
+      ],
+      "status": "Available",
+      "verificationStatus": "Pending Review",
+      "featured": true,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "3751126b-9d55-4211-99d9-21440c990ef8",
+          "propertyId": "10000000-0000-4000-8000-000000000003",
+          "path": "/src/assets/images/prop_osu_commercial_1798306519818.jpg",
+          "alt": "Travertine and glass mid-rise commercial office building",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-11-18T08:15:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "slug": "sample-east-legon-garden-townhouse",
+      "title": "East Legon Garden Townhouse (Sample)",
+      "category": "Residential",
+      "transactionType": "Sale",
+      "price": 4650000,
+      "currency": "GHS",
+      "location": "East Legon, Accra",
+      "region": "Greater Accra",
+      "description": "Illustrative sample listing representing a four-bedroom residence inside a serene gated townhouse community with warm architectural brick accents, steel balconies, and stone-paved internal roads.",
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "landSize": null,
+      "buildingSize": "310 sqm",
+      "amenities": [
+        "Gated Enclave",
+        "Private Balconies",
+        "Water Storage System",
+        "Solar Readiness",
+        "Covered Driveway",
+        "Paved Internal Roads"
+      ],
+      "status": "Available",
+      "verificationStatus": "Pending Review",
+      "featured": true,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "86aa3ba5-62eb-4c7e-a671-0cdbb45374f0",
+          "propertyId": "10000000-0000-4000-8000-000000000004",
+          "path": "/src/assets/images/prop_east_legon_townhouse_1798306520313.jpg",
+          "alt": "Gated contemporary townhouses at dusk with warm exterior lighting",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        },
+        {
+          "id": "cceb95a3-bd2f-4ad4-85d5-8b1e8ec984cc",
+          "propertyId": "10000000-0000-4000-8000-000000000004",
+          "path": "/src/assets/images/prop_airport_penthouse_1798306519923.jpg",
+          "alt": "Modern interior living space reference",
+          "sortOrder": 1,
+          "isPrimary": false,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-11-22T14:20:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "slug": "sample-aburi-ridge-serviced-plot",
+      "title": "Aburi Ridge Serviced Plot (Sample)",
+      "category": "Land",
+      "transactionType": "Sale",
+      "price": 680000,
+      "currency": "GHS",
+      "location": "Aburi Ridge, Eastern Region",
+      "region": "Eastern Region",
+      "description": "Illustrative sample land listing overlooking green hillside ridges with a paved approach edge and cool highland climate, ideal for buyers planning a private weekend residence or long-term land holding.",
+      "bedrooms": null,
+      "bathrooms": null,
+      "landSize": "100 x 80 ft",
+      "buildingSize": null,
+      "amenities": [
+        "Paved Approach Road",
+        "Elevated Valley Outlook",
+        "Boundary Demarcation",
+        "Utility Access Nearby"
+      ],
+      "status": "Available",
+      "verificationStatus": "Pending Review",
+      "featured": true,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "1df616c8-4a0a-4a0e-b611-129306fd6225",
+          "propertyId": "10000000-0000-4000-8000-000000000005",
+          "path": "/src/assets/images/prop_aburi_land_plot_1798306522415.jpg",
+          "alt": "Serviced hillside land plot overlooking misty Aburi valley ridges",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-11-25T11:00:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000006",
+      "slug": "sample-labone-executive-rental-suite",
+      "title": "Labone Executive Rental Suite (Sample)",
+      "category": "Rental",
+      "transactionType": "Rent",
+      "price": 38000,
+      "currency": "GHS",
+      "location": "Labone, Accra",
+      "region": "Greater Accra",
+      "description": "Illustrative sample monthly rental listing for a calm two-bedroom residence conveniently positioned near cafes, embassies, and commercial offices in central Accra.",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "landSize": null,
+      "buildingSize": "145 sqm",
+      "amenities": [
+        "Backup Generator",
+        "Reserved Parking",
+        "Air Conditioning",
+        "24/7 Security",
+        "Balcony Seating"
+      ],
+      "status": "Available",
+      "verificationStatus": "Pending Review",
+      "featured": false,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "88355cb5-1ac8-4ca3-8a3e-b0654638c5a3",
+          "propertyId": "10000000-0000-4000-8000-000000000006",
+          "path": "/src/assets/images/prop_airport_penthouse_1798306519923.jpg",
+          "alt": "Refined rental apartment interior with natural daylight",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-12-01T09:45:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "slug": "sample-trasacco-valley-twilight-villa",
+      "title": "Trasacco Valley Signature Residence (Sample)",
+      "category": "Houses",
+      "transactionType": "Sale",
+      "price": 16500000,
+      "currency": "GHS",
+      "location": "East Legon Hills, Accra",
+      "region": "Greater Accra",
+      "description": "Illustrative sample listing of an architectural glass-and-limestone villa featuring a cantilevered upper suite, infinity-edge swimming pool, and expansive indoor-outdoor entertaining terrace.",
+      "bedrooms": 6,
+      "bathrooms": 7,
+      "landSize": "0.45 acre",
+      "buildingSize": "720 sqm",
+      "amenities": [
+        "Infinity Pool",
+        "Outdoor Terrace",
+        "Double Garage",
+        "Guest Wing",
+        "Solar Inverter Ready",
+        "Automated Gate"
+      ],
+      "status": "Available",
+      "verificationStatus": "Pending Review",
+      "featured": true,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "9894caa8-4047-4a4e-8f72-6f3e8ae51ef9",
+          "propertyId": "10000000-0000-4000-8000-000000000007",
+          "path": "/src/assets/images/hero_accra_residence_1798306519220.jpg",
+          "alt": "Glass and limestone luxury villa with infinity pool at twilight",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        },
+        {
+          "id": "a89c9128-802d-49fc-9e9d-5891b9ddc252",
+          "propertyId": "10000000-0000-4000-8000-000000000007",
+          "path": "/src/assets/images/prop_cantonments_villa_1798306520381.jpg",
+          "alt": "Alternative daytime garden and lap pool elevation",
+          "sortOrder": 1,
+          "isPrimary": false,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-12-04T16:10:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000008",
+      "slug": "sample-spintex-commercial-retail-wing",
+      "title": "Spintex Corridor Retail & Office Wing (Sample)",
+      "category": "Commercial",
+      "transactionType": "Sale",
+      "price": 8900000,
+      "currency": "GHS",
+      "location": "Spintex Road, Accra",
+      "region": "Greater Accra",
+      "description": "Illustrative sample commercial acquisition suited for logistics, banking branches, showrooms, or owner-occupied corporate space along the busy Accra–Tema corridor.",
+      "bedrooms": null,
+      "bathrooms": 4,
+      "landSize": "0.32 acre",
+      "buildingSize": "1,150 sqm",
+      "amenities": [
+        "Main Road Frontage",
+        "Customer Parking",
+        "Dedicated Transformer",
+        "Loading Access"
+      ],
+      "status": "Under Offer",
+      "verificationStatus": "Pending Review",
+      "featured": false,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "fd03f9f5-2680-43d6-8581-968d54eb37f6",
+          "propertyId": "10000000-0000-4000-8000-000000000008",
+          "path": "/src/assets/images/prop_osu_commercial_1798306519818.jpg",
+          "alt": "Contemporary commercial building facade along landscaped walkway",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-12-07T12:00:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000009",
+      "slug": "sample-tema-community-family-townhouse",
+      "title": "Tema Community 25 Family Home (Sample)",
+      "category": "Residential",
+      "transactionType": "Rent",
+      "price": 22000,
+      "currency": "GHS",
+      "location": "Tema Community 25, Tema",
+      "region": "Greater Accra",
+      "description": "Illustrative sample long-term residential rental inside a quiet master-planned community with generous room proportions, gated security, and paved street access.",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "landSize": null,
+      "buildingSize": "215 sqm",
+      "amenities": [
+        "Gated Estate",
+        "Water Reservoir",
+        "Private Yard",
+        "Parking Space"
+      ],
+      "status": "Available",
+      "verificationStatus": "Pending Review",
+      "featured": false,
+      "published": true,
+      "isSample": true,
+      "images": [
+        {
+          "id": "abec065f-6a28-4edf-b633-a20d8e6e7260",
+          "propertyId": "10000000-0000-4000-8000-000000000009",
+          "path": "/src/assets/images/prop_east_legon_townhouse_1798306520313.jpg",
+          "alt": "Warm modern family townhouse development exterior",
+          "sortOrder": 0,
+          "isPrimary": true,
+          "createdAt": "2026-12-26T17:41:04.810Z"
+        }
+      ],
+      "createdAt": "2026-12-10T10:00:00.000Z",
+      "updatedAt": "2026-12-26T17:41:04.809Z"
+    }
+  ],
+  "inquiries": [],
+  "inspections": [],
+  "services": [
+    {
+      "id": "srv-1",
+      "slug": "residential-property-sales",
+      "orderIndex": 1,
+      "title": "Residential Property Sales",
+      "shortDescription": "Guided acquisition and sale of houses, villas, townhouses, and apartments across prime Ghanaian neighbourhoods.",
+      "fullDescription": "We support individuals, families, and first-time buyers throughout the purchase or sale of residential real estate. From refining your location and budget brief to arranging accompanied inspections and coordinating independent legal checks, every step emphasizes clarity.",
+      "deliverables": [
+        "Tailored residential shortlists",
+        "Accompanied on-site property inspections",
+        "Pricing context and offer coordination",
+        "Handover and documentation guidance"
+      ],
+      "idealFor": "Families, working professionals, and first-time home buyers"
+    },
+    {
+      "id": "srv-2",
+      "slug": "commercial-property-sales",
+      "orderIndex": 2,
+      "title": "Commercial Property Sales",
+      "shortDescription": "Strategic sourcing of office buildings, retail premises, warehouses, and mixed-use commercial assets.",
+      "fullDescription": "For business owners and corporate buyers acquiring operational space or income-oriented commercial real estate, we evaluate location accessibility, parking capacity, surrounding infrastructure, and transaction readiness before you commit.",
+      "deliverables": [
+        "Commercial corridor suitability brief",
+        "Structured viewing schedules",
+        "Seller coordination and due diligence window",
+        "Closing timeline support"
+      ],
+      "idealFor": "Corporate organizations, retail brands, and business owners"
+    },
+    {
+      "id": "srv-3",
+      "slug": "property-leasing",
+      "orderIndex": 3,
+      "title": "Property Leasing",
+      "shortDescription": "Executive apartments, family homes, and commercial spaces matched to reliable tenants and responsible landlords.",
+      "fullDescription": "Whether securing an executive residence in Accra or placing a qualified corporate tenant, our leasing process brings structure, transparent terms, and clear move-in documentation.",
+      "deliverables": [
+        "Tenant screening and reference coordination",
+        "Lease term review facilitation",
+        "Scheduled viewings and shortlisting",
+        "Move-in condition checklists"
+      ],
+      "idealFor": "Landlords, corporate assignees, expatriates, and families"
+    },
+    {
+      "id": "srv-4",
+      "slug": "property-management",
+      "orderIndex": 4,
+      "title": "Property Management",
+      "shortDescription": "Dependable day-to-day oversight, maintenance coordination, and tenant communication for property owners.",
+      "fullDescription": "Designed especially for busy owners and diaspora landlords who cannot monitor their properties in person. We coordinate routine upkeep, contractor quotes, tenant communication, and periodic status updates.",
+      "deliverables": [
+        "Periodic property condition updates",
+        "Maintenance and vendor coordination",
+        "Tenant liaison and renewal tracking",
+        "Clear owner reporting cadence"
+      ],
+      "idealFor": "Local landlords and diaspora property owners"
+    },
+    {
+      "id": "srv-5",
+      "slug": "real-estate-investment-advisory",
+      "orderIndex": 5,
+      "title": "Real Estate Investment Advisory",
+      "shortDescription": "Objective guidance for buyers evaluating land holdings, rental assets, and long-term property decisions in Ghana.",
+      "fullDescription": "Sound real estate decisions rest on honest information, independent legal review, and realistic expectations. We help local, diaspora, and international clients assess neighbourhoods and risks without making guaranteed return claims.",
+      "deliverables": [
+        "Neighbourhood growth & demand context",
+        "Due diligence process orientation",
+        "Acquisition budgeting checklists",
+        "Cross-border buyer consultation sessions"
+      ],
+      "idealFor": "Diaspora clients, Nigerian residents in Ghana, and international investors"
+    },
+    {
+      "id": "srv-6",
+      "slug": "land-sales",
+      "orderIndex": 6,
+      "title": "Land Sales",
+      "shortDescription": "Carefully sourced residential and commercial plots with a strict focus on independent verification before purchase.",
+      "fullDescription": "Land acquisition requires patience and formal verification. We arrange physical site inspections, encourage independent searches with licensed surveyors and legal counsel, and communicate transparently at every stage.",
+      "deliverables": [
+        "Guided site inspections and boundary orientation",
+        "Independent search and survey process reminders",
+        "Transparent seller communication",
+        "Referral alignment for independent legal review"
+      ],
+      "idealFor": "Self-builders, developers, and long-term land buyers"
+    },
+    {
+      "id": "srv-7",
+      "slug": "property-development",
+      "orderIndex": 7,
+      "title": "Property Development",
+      "shortDescription": "Coordinated planning and execution support for residential townhouses, apartments, and mixed-use builds.",
+      "fullDescription": "We collaborate with landowners and project partners from initial brief through contractor coordination, quality monitoring, and eventual sales or leasing readiness.",
+      "deliverables": [
+        "Project scope and positioning discussions",
+        "Design and consultant coordination",
+        "Construction milestone check-ins",
+        "Go-to-market sales and leasing launch"
+      ],
+      "idealFor": "Landowners, joint-venture partners, and emerging developers"
+    }
+  ],
+  "testimonials": [],
+  "settings": {
+    "businessName": "Americh Co. Ltd",
+    "businessPhone": "0537301072",
+    "whatsappNumber": "+233537301072",
+    "businessEmail": "",
+    "officeAddress": "",
+    "businessHours": "",
+    "heroHeading": "Find Your Place. Secure Your Future.",
+    "heroDescription": "Americh Co. Ltd guides individuals, families, diaspora clients, and investors through residential and commercial real estate, leasing, land acquisition, and property management in Ghana.",
+    "facebookUrl": "",
+    "instagramUrl": "",
+    "linkedinUrl": "",
+    "updatedAt": "2026-12-26T17:41:04.809Z"
+  },
+  "adminPasswordHash": null,
+  "sessions": []
+}
