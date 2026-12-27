@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://americh-estates-api.onrender.com/api/$1" },
     { "source": "/((?!api/|assets/|src/|robots\\.txt|sitemap\\.xml).*)", "destination": "/index.html" }
   ]
 }
