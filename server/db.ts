@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import type {
+  AboutOwner,
   AdminStats,
   InspectionRequest,
   Inquiry,
@@ -26,6 +27,7 @@ export interface StoreSchema {
   inspections: InspectionRequest[];
   services: ServiceItem[];
   testimonials: Testimonial[];
+  owners: AboutOwner[];
   settings: SiteSettings;
   adminPasswordHash: string | null;
   sessions: AdminSessionRecord[];
@@ -522,6 +524,7 @@ function createSeedStore(): StoreSchema {
     inspections: [],
     services,
     testimonials: [], // Intentionally empty — never fabricate client testimonials
+    owners: createDefaultOwners(ts),
     settings: {
       businessName: 'Americh Co. Ltd',
       businessPhone: '0537301072',
@@ -540,6 +543,38 @@ function createSeedStore(): StoreSchema {
     adminPasswordHash: null,
     sessions: [],
   };
+}
+
+export function createDefaultOwners(ts: string = nowIso()): AboutOwner[] {
+  return [
+    {
+      id: 'owner-1',
+      name: 'Kwame Mensah',
+      role: 'Co-Founder & Managing Director',
+      bio: 'Leads strategic direction and residential sales oversight across Americh Co. Ltd.',
+      image: '/src/assets/images/owner_portrait_1_1798307694741.jpg',
+      sortOrder: 0,
+      updatedAt: ts,
+    },
+    {
+      id: 'owner-2',
+      name: 'Abena Osei',
+      role: 'Co-Founder & Operations Director',
+      bio: 'Oversees property management, leasing workflows, and inspection coordination.',
+      image: '/src/assets/images/owner_portrait_2_1798307695328.jpg',
+      sortOrder: 1,
+      updatedAt: ts,
+    },
+    {
+      id: 'owner-3',
+      name: 'Kofi Boateng',
+      role: 'Co-Founder & Investment Partner',
+      bio: 'Guides commercial acquisitions, land sourcing, and diaspora client briefings.',
+      image: '/src/assets/images/owner_portrait_3_1798307696388.jpg',
+      sortOrder: 2,
+      updatedAt: ts,
+    },
+  ];
 }
 
 let memoryStore: StoreSchema | null = null;
@@ -565,6 +600,7 @@ export function loadStore(): StoreSchema {
         parsed.inquiries = Array.isArray(parsed.inquiries) ? parsed.inquiries : [];
         parsed.inspections = Array.isArray(parsed.inspections) ? parsed.inspections : [];
         parsed.testimonials = Array.isArray(parsed.testimonials) ? parsed.testimonials : [];
+        parsed.owners = Array.isArray(parsed.owners) ? parsed.owners : createDefaultOwners();
         memoryStore = parsed;
         return memoryStore;
       }
@@ -600,10 +636,11 @@ export function computeAdminStats(store: StoreSchema): AdminStats {
 export function removeUploadedFileIfUnused(filePath: string, store: StoreSchema): void {
   if (!filePath.startsWith('/api/uploads/')) return;
   const filename = path.basename(filePath);
-  const stillReferenced = store.properties.some((prop) =>
+  const usedByProperty = store.properties.some((prop) =>
     prop.images.some((img) => img.path === filePath)
   );
-  if (stillReferenced) return;
+  const usedByOwner = (store.owners || []).some((owner) => owner.image === filePath);
+  if (usedByProperty || usedByOwner) return;
   const resolved = path.resolve(UPLOAD_DIR, filename);
   if (resolved.startsWith(UPLOAD_DIR + path.sep) && fs.existsSync(resolved)) {
     try {

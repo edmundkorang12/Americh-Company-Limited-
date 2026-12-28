@@ -28,6 +28,7 @@ import {
   UPLOAD_DIR,
 } from './server/db.ts';
 import {
+  aboutOwnersUpdateSchema,
   adminLoginSchema,
   adminPasswordSchema,
   inquiryCreateSchema,
@@ -45,6 +46,7 @@ import {
   getSupabasePublic,
   mapInspectionRow,
   mapInquiryRow,
+  mapOwnerRow,
   mapPropertyRow,
   mapServiceRow,
   mapSettingsRow,
@@ -95,6 +97,10 @@ app.use('/api', (req, res, next) => {
   if (req.method === 'OPTIONS') {
     res.status(204).end();
     return;
+  }
+  if (!req.path.startsWith('/uploads/')) {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
   }
   next();
 });
@@ -181,6 +187,7 @@ app.get('/api/health', (_req, res) => {
     service: 'americh-co-ltd',
     supabasePublic: sb.publicEnabled,
     supabaseAdmin: sb.adminEnabled,
+    serviceRoleValid: sb.serviceRoleValid,
   });
 });
 
@@ -245,6 +252,38 @@ app.get('/api/testimonials', async (_req, res) => {
   }
   const store = loadStore();
   res.json(store.testimonials.filter((t) => t.approved));
+});
+
+function isMissingOwnersTableError(error: { code?: string; message?: string } | null): boolean {
+  if (!error) return false;
+  if (error.code === '42P01' || error.code === 'PGRST205') return true;
+  const msg = (error.message || '').toLowerCase();
+  return msg.includes('about_owners') && (msg.includes('does not exist') || msg.includes('schema cache'));
+}
+
+app.get('/api/owners', async (_req, res) => {
+  const sb = getSupabasePublic();
+  if (sb) {
+    try {
+      const { data, error } = await sb
+        .from('about_owners')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: true });
+      if (!error && data) {
+        res.json(data.map((r) => mapOwnerRow(r as Record<string, unknown>)));
+        return;
+      }
+      if (error && !isMissingOwnersTableError(error)) {
+        console.error('Supabase owners read failed, using fallback store:', error.message);
+      }
+    } catch (err) {
+      console.error('Supabase owners read failed, using fallback store:', err);
+    }
+  }
+  const store = loadStore();
+  const ordered = [...(store.owners || [])].sort((a, b) => a.sortOrder - b.sortOrder);
+  res.json(ordered);
 });
 
 app.get('/api/properties', async (req, res) => {
@@ -711,28 +750,33 @@ app.get('/api/admin/overview', requireAdmin, async (_req, res) => {
         sb.from('inquiries').select('*').order('created_at', { ascending: false }),
         sb.from('inspection_requests').select('*').order('created_at', { ascending: false }),
       ]);
-      if (!propsRes.error && !inqRes.error && !inspRes.error) {
-        const properties = (propsRes.data || []).map((r) => mapPropertyRow(r as Record<string, unknown>, sb));
-        const inquiries = (inqRes.data || []).map((r) => mapInquiryRow(r as Record<string, unknown>));
-        const inspections = (inspRes.data || []).map((r) => mapInspectionRow(r as Record<string, unknown>));
-        res.json({
-          stats: {
-            totalProperties: properties.length,
-            availableProperties: properties.filter((p) => p.status === 'Available').length,
-            soldProperties: properties.filter((p) => p.status === 'Sold').length,
-            rentedProperties: properties.filter((p) => p.status === 'Rented').length,
-            totalInquiries: inquiries.length,
-            newInquiries: inquiries.filter((i) => i.status === 'New').length,
-            pendingInspections: inspections.filter((i) => i.status === 'Pending').length,
-          },
-          recentProperties: properties.slice(0, 5),
-          recentInquiries: inquiries.slice(0, 5),
-          recentInspections: inspections.slice(0, 5),
-        });
+      if (propsRes.error || inqRes.error || inspRes.error) {
+        const msg = propsRes.error?.message || inqRes.error?.message || inspRes.error?.message || 'Supabase query failed.';
+        res.status(500).json({ error: msg });
         return;
       }
+      const properties = (propsRes.data || []).map((r) => mapPropertyRow(r as Record<string, unknown>, sb));
+      const inquiries = (inqRes.data || []).map((r) => mapInquiryRow(r as Record<string, unknown>));
+      const inspections = (inspRes.data || []).map((r) => mapInspectionRow(r as Record<string, unknown>));
+      res.json({
+        stats: {
+          totalProperties: properties.length,
+          availableProperties: properties.filter((p) => p.status === 'Available').length,
+          soldProperties: properties.filter((p) => p.status === 'Sold').length,
+          rentedProperties: properties.filter((p) => p.status === 'Rented').length,
+          totalInquiries: inquiries.length,
+          newInquiries: inquiries.filter((i) => i.status === 'New').length,
+          pendingInspections: inspections.filter((i) => i.status === 'Pending').length,
+        },
+        recentProperties: properties.slice(0, 5),
+        recentInquiries: inquiries.slice(0, 5),
+        recentInspections: inspections.slice(0, 5),
+      });
+      return;
     } catch (err) {
-      console.error('Supabase admin overview failed, falling back:', err);
+      console.error('Supabase admin overview failed:', err);
+      res.status(500).json({ error: 'Unable to load dashboard data from Supabase.' });
+      return;
     }
   }
   const store = loadStore();
@@ -760,12 +804,16 @@ app.get('/api/admin/properties', requireAdmin, async (req, res) => {
         if (clean) query = query.or(`title.ilike.%${clean}%,location.ilike.%${clean}%,category.ilike.%${clean}%`);
       }
       const { data, error } = await query;
-      if (!error && data) {
-        res.json(data.map((r) => mapPropertyRow(r as Record<string, unknown>, sb)));
+      if (error) {
+        res.status(500).json({ error: error.message });
         return;
       }
+      res.json((data || []).map((r) => mapPropertyRow(r as Record<string, unknown>, sb)));
+      return;
     } catch (err) {
       console.error('Supabase admin properties list failed:', err);
+      res.status(500).json({ error: 'Unable to load properties from Supabase.' });
+      return;
     }
   }
   const store = loadStore();
@@ -793,14 +841,16 @@ app.get('/api/admin/properties/:id', requireAdmin, async (req, res) => {
       .select('*, property_images(*)')
       .eq('id', req.params.id)
       .maybeSingle();
-    if (!error && data) {
-      res.json(mapPropertyRow(data as Record<string, unknown>, sb));
+    if (error) {
+      res.status(500).json({ error: error.message });
       return;
     }
-    if (!error && !data) {
+    if (!data) {
       res.status(404).json({ error: 'Property not found.' });
       return;
     }
+    res.json(mapPropertyRow(data as Record<string, unknown>, sb));
+    return;
   }
   const store = loadStore();
   const prop = store.properties.find((p) => p.id === req.params.id);
@@ -853,7 +903,7 @@ app.post('/api/admin/properties', requireAdmin, async (req, res) => {
       return;
     }
     if (parsed.data.images && parsed.data.images.length > 0) {
-      await sb.from('property_images').insert(
+      const imgInsert = await sb.from('property_images').insert(
         parsed.data.images.map((img, idx) => ({
           property_id: id,
           storage_path: img.path,
@@ -862,6 +912,10 @@ app.post('/api/admin/properties', requireAdmin, async (req, res) => {
           is_primary: img.isPrimary || idx === 0,
         }))
       );
+      if (imgInsert.error) {
+        res.status(500).json({ error: `Property saved, but images failed: ${imgInsert.error.message}` });
+        return;
+      }
     }
     const fresh = await sb.from('properties').select('*, property_images(*)').eq('id', id).single();
     res.status(201).json(mapPropertyRow((fresh.data || data) as Record<string, unknown>, sb));
@@ -939,6 +993,7 @@ app.put('/api/admin/properties/:id', requireAdmin, async (req, res) => {
         featured: parsed.data.featured,
         published: parsed.data.published,
         is_sample: parsed.data.isSample,
+        updated_at: new Date().toISOString(),
       })
       .eq('id', req.params.id)
       .select()
@@ -952,9 +1007,13 @@ app.put('/api/admin/properties/:id', requireAdmin, async (req, res) => {
       return;
     }
     if (parsed.data.images) {
-      await sb.from('property_images').delete().eq('property_id', req.params.id);
+      const delRes = await sb.from('property_images').delete().eq('property_id', req.params.id);
+      if (delRes.error) {
+        res.status(500).json({ error: `Failed to update property images: ${delRes.error.message}` });
+        return;
+      }
       if (parsed.data.images.length > 0) {
-        await sb.from('property_images').insert(
+        const insRes = await sb.from('property_images').insert(
           parsed.data.images.map((img, i) => ({
             property_id: req.params.id,
             storage_path: img.path,
@@ -963,6 +1022,10 @@ app.put('/api/admin/properties/:id', requireAdmin, async (req, res) => {
             is_primary: img.isPrimary || i === 0,
           }))
         );
+        if (insRes.error) {
+          res.status(500).json({ error: `Failed to save property images: ${insRes.error.message}` });
+          return;
+        }
       }
     }
     const fresh = await sb.from('properties').select('*, property_images(*)').eq('id', req.params.id).single();
@@ -1185,10 +1248,12 @@ app.get('/api/admin/inquiries', requireAdmin, async (req, res) => {
       if (clean) query = query.or(`name.ilike.%${clean}%,phone.ilike.%${clean}%,email.ilike.%${clean}%,message.ilike.%${clean}%`);
     }
     const { data, error } = await query;
-    if (!error && data) {
-      res.json(data.map((r) => mapInquiryRow(r as Record<string, unknown>)));
+    if (error) {
+      res.status(500).json({ error: error.message });
       return;
     }
+    res.json((data || []).map((r) => mapInquiryRow(r as Record<string, unknown>)));
+    return;
   }
   const store = loadStore();
   let items = [...store.inquiries];
@@ -1277,10 +1342,12 @@ app.get('/api/admin/inspections', requireAdmin, async (req, res) => {
     let query = sb.from('inspection_requests').select('*').order('created_at', { ascending: false });
     if (status && status !== 'All') query = query.eq('status', status);
     const { data, error } = await query;
-    if (!error && data) {
-      res.json(data.map((r) => mapInspectionRow(r as Record<string, unknown>)));
+    if (error) {
+      res.status(500).json({ error: error.message });
       return;
     }
+    res.json((data || []).map((r) => mapInspectionRow(r as Record<string, unknown>)));
+    return;
   }
   const store = loadStore();
   let items = [...store.inspections];
@@ -1365,10 +1432,12 @@ app.get('/api/admin/testimonials', requireAdmin, async (_req, res) => {
   const sb = getSupabaseAdmin();
   if (sb) {
     const { data, error } = await sb.from('testimonials').select('*').order('created_at', { ascending: false });
-    if (!error && data) {
-      res.json(data.map((r) => mapTestimonialRow(r as Record<string, unknown>)));
+    if (error) {
+      res.status(500).json({ error: error.message });
       return;
     }
+    res.json((data || []).map((r) => mapTestimonialRow(r as Record<string, unknown>)));
+    return;
   }
   res.json(loadStore().testimonials);
 });
@@ -1449,6 +1518,7 @@ app.put('/api/admin/settings', requireAdmin, async (req, res) => {
         facebook_url: parsed.data.facebookUrl,
         instagram_url: parsed.data.instagramUrl,
         linkedin_url: parsed.data.linkedinUrl,
+        updated_at: new Date().toISOString(),
       })
       .select()
       .single();
@@ -1466,6 +1536,137 @@ app.put('/api/admin/settings', requireAdmin, async (req, res) => {
   };
   persistStore(store);
   res.json(store.settings);
+});
+
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+app.get('/api/admin/owners', requireAdmin, async (_req, res) => {
+  const sb = getSupabaseAdmin();
+  if (sb) {
+    const { data, error } = await sb
+      .from('about_owners')
+      .select('*')
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: true });
+    if (error) {
+      if (isMissingOwnersTableError(error)) {
+        const fallback = [...(loadStore().owners || [])].sort((a, b) => a.sortOrder - b.sortOrder);
+        res.json({ owners: fallback, needsMigration: true });
+        return;
+      }
+      res.status(500).json({ error: error.message || 'Failed to load owners.' });
+      return;
+    }
+    res.json({
+      owners: (data || []).map((r) => mapOwnerRow(r as Record<string, unknown>)),
+      needsMigration: false,
+    });
+    return;
+  }
+  const ordered = [...(loadStore().owners || [])].sort((a, b) => a.sortOrder - b.sortOrder);
+  res.json({ owners: ordered, needsMigration: false });
+});
+
+app.put('/api/admin/owners', requireAdmin, async (req, res) => {
+  const parsed = aboutOwnersUpdateSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid owner details.' });
+    return;
+  }
+  const now = new Date().toISOString();
+  const sb = getSupabaseAdmin();
+
+  if (sb) {
+    const { data: existingRows, error: fetchError } = await sb
+      .from('about_owners')
+      .select('id');
+    if (fetchError) {
+      if (isMissingOwnersTableError(fetchError)) {
+        res.status(503).json({
+          error:
+            'The about_owners table has not been created in Supabase yet. Run supabase/migrations/002_about_owners.sql in your Supabase SQL Editor first.',
+        });
+        return;
+      }
+      res.status(500).json({ error: fetchError.message || 'Failed to read existing owners.' });
+      return;
+    }
+
+    const upsertedPayload = parsed.data.owners.map((owner, idx) => ({
+      id: owner.id && UUID_REGEX.test(owner.id) ? owner.id : crypto.randomUUID(),
+      name: owner.name,
+      role: owner.role,
+      bio: owner.bio,
+      image_url: owner.image,
+      sort_order: idx,
+      updated_at: now,
+    }));
+
+    if (upsertedPayload.length > 0) {
+      const { error: upsertError } = await sb
+        .from('about_owners')
+        .upsert(upsertedPayload, { onConflict: 'id' });
+      if (upsertError) {
+        res.status(500).json({ error: upsertError.message || 'Failed to save owners.' });
+        return;
+      }
+    }
+
+    const keepIds = new Set(upsertedPayload.map((o) => o.id));
+    const removedIds = (existingRows || [])
+      .map((r) => String((r as Record<string, unknown>).id ?? ''))
+      .filter((id) => id && !keepIds.has(id));
+
+    if (removedIds.length > 0) {
+      const { error: deleteError } = await sb
+        .from('about_owners')
+        .delete()
+        .in('id', removedIds);
+      if (deleteError) {
+        res.status(500).json({ error: deleteError.message || 'Failed to remove deleted owners.' });
+        return;
+      }
+    }
+
+    const { data: finalRows, error: readBackError } = await sb
+      .from('about_owners')
+      .select('*')
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: true });
+    if (readBackError) {
+      res.status(500).json({ error: readBackError.message || 'Failed to reload saved owners.' });
+      return;
+    }
+
+    res.json({
+      owners: (finalRows || []).map((r) => mapOwnerRow(r as Record<string, unknown>)),
+      needsMigration: false,
+    });
+    return;
+  }
+
+  const store = loadStore();
+  const previousImages = (store.owners || []).map((o) => o.image);
+  const nextOwners = parsed.data.owners.map((owner, idx) => ({
+    id: owner.id && owner.id.trim() ? owner.id.trim() : crypto.randomUUID(),
+    name: owner.name,
+    role: owner.role,
+    bio: owner.bio,
+    image: owner.image,
+    sortOrder: idx,
+    updatedAt: now,
+  }));
+  store.owners = nextOwners;
+  persistStore(store);
+
+  const nextImageSet = new Set(nextOwners.map((o) => o.image));
+  for (const prevImg of previousImages) {
+    if (prevImg && !nextImageSet.has(prevImg)) {
+      removeUploadedFileIfUnused(prevImg, store);
+    }
+  }
+
+  res.json({ owners: nextOwners, needsMigration: false });
 });
 
 // Unknown API routes return clean JSON 404

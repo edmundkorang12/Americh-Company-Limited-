@@ -381,7 +381,7 @@ export function PropertiesPage() {
           )}
 
           {loading ? (
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <div key={n} className="border border-[#E2E7EC] rounded-lg overflow-hidden animate-pulse">
                   <div className="aspect-[4/3] bg-[#F4F6F8]" />
@@ -412,7 +412,7 @@ export function PropertiesPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                 {items.map((property) => (
                   <PropertyCard key={property.id} property={property} />
                 ))}

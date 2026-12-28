@@ -60,6 +60,10 @@ export function AdminInspectionsPage({ onLoggedOut }: AdminInspectionsPageProps)
       const updated = await api.adminUpdateInspection(id, payload);
       setItems((prev) => prev.map((i) => (i.id === id ? updated : i)));
     } catch (err: unknown) {
+      if ((err as { status?: number })?.status === 401) {
+        onLoggedOut();
+        return;
+      }
       setError(err instanceof Error ? err.message : 'Update failed.');
     }
   };
@@ -69,6 +73,10 @@ export function AdminInspectionsPage({ onLoggedOut }: AdminInspectionsPageProps)
       await api.adminDeleteInspection(id);
       setItems((prev) => prev.filter((i) => i.id !== id));
     } catch (err: unknown) {
+      if ((err as { status?: number })?.status === 401) {
+        onLoggedOut();
+        return;
+      }
       setError(err instanceof Error ? err.message : 'Delete failed.');
     }
   };
@@ -85,7 +93,7 @@ export function AdminInspectionsPage({ onLoggedOut }: AdminInspectionsPageProps)
             setStatusFilter(e.target.value);
             load(e.target.value);
           }}
-          className="h-9 px-3 bg-[#091828] border border-white/15 rounded-lg text-xs text-white outline-none focus:border-[#C5A15A]"
+          className="h-9 px-2.5 sm:px-3 max-w-[130px] sm:max-w-none bg-[#091828] border border-white/15 rounded-lg text-xs text-white outline-none focus:border-[#C5A15A]"
         >
           <option value="All">All Statuses</option>
           {STATUSES.map((s) => (
@@ -114,13 +122,13 @@ export function AdminInspectionsPage({ onLoggedOut }: AdminInspectionsPageProps)
               className="bg-[#0A1A2B] border border-white/10 rounded-xl p-5 space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <h2 className="text-base font-semibold text-white">{item.name}</h2>
-                  <p className="text-xs text-[#C5A15A] tabular-nums">
+                <div className="space-y-1 min-w-0 flex-1">
+                  <h2 className="text-base font-semibold text-white break-words">{item.name}</h2>
+                  <p className="text-xs text-[#C5A15A] tabular-nums break-all">
                     {item.phone}
                     {item.email ? ` · ${item.email}` : ''}
                   </p>
-                  <p className="text-xs text-white/75">
+                  <p className="text-xs text-white/75 break-words">
                     Property:{' '}
                     <span className="font-medium text-white">
                       {item.propertyTitle || 'General Viewing'}
@@ -130,16 +138,16 @@ export function AdminInspectionsPage({ onLoggedOut }: AdminInspectionsPageProps)
                     Requested Slot: {item.preferredDate} at {item.preferredTime}
                   </p>
                   {item.message && (
-                    <p className="text-sm text-white/80 pt-1">{item.message}</p>
+                    <p className="text-sm text-white/80 pt-1 break-words">{item.message}</p>
                   )}
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                   <select
                     value={item.status}
                     onChange={(e) =>
                       updateItem(item.id, { status: e.target.value as InspectionStatus })
                     }
-                    className="h-9 px-3 bg-[#091828] border border-white/15 rounded-lg text-xs text-white outline-none focus:border-[#C5A15A]"
+                    className="flex-1 sm:flex-initial h-10 sm:h-9 px-3 bg-[#091828] border border-white/15 rounded-lg text-xs text-white outline-none focus:border-[#C5A15A]"
                   >
                     {STATUSES.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -148,7 +156,7 @@ export function AdminInspectionsPage({ onLoggedOut }: AdminInspectionsPageProps)
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}
-                    className="p-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 cursor-pointer"
+                    className="p-2.5 sm:p-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 cursor-pointer shrink-0"
                     aria-label="Delete inspection request"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -164,14 +172,14 @@ export function AdminInspectionsPage({ onLoggedOut }: AdminInspectionsPageProps)
                     setNotesDraft((prev) => ({ ...prev, [item.id]: e.target.value }))
                   }
                   placeholder="Add internal scheduling notes..."
-                  className="flex-1 h-9 px-3 bg-[#091828] border border-white/10 rounded-lg text-xs text-white placeholder-white/35 outline-none focus:border-[#C5A15A]"
+                  className="flex-1 min-w-0 h-10 sm:h-9 px-3 bg-[#091828] border border-white/10 rounded-lg text-xs text-white placeholder-white/35 outline-none focus:border-[#C5A15A]"
                 />
                 <button
                   type="button"
                   onClick={() =>
                     updateItem(item.id, { adminNotes: notesDraft[item.id] ?? '' })
                   }
-                  className="inline-flex items-center justify-center gap-1.5 px-4 h-9 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 h-10 sm:h-9 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg cursor-pointer shrink-0"
                 >
                   <Save className="w-3.5 h-3.5" />
                   Save Note

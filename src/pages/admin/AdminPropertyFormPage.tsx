@@ -525,7 +525,7 @@ export function AdminPropertyFormPage({
 
             <div>
               <label className="block text-xs text-white/70 mb-1.5">Amenities</label>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   value={amenityInput}
@@ -537,12 +537,12 @@ export function AdminPropertyFormPage({
                     }
                   }}
                   placeholder="e.g. Backup Generator, Swimming Pool..."
-                  className={inputCls}
+                  className={`${inputCls} min-w-0 flex-1`}
                 />
                 <button
                   type="button"
                   onClick={addAmenity}
-                  className="px-4 h-11 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg shrink-0 cursor-pointer inline-flex items-center gap-1"
+                  className="px-4 h-11 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg shrink-0 cursor-pointer inline-flex items-center justify-center gap-1"
                 >
                   <Plus className="w-4 h-4" /> Add
                 </button>
@@ -604,7 +604,7 @@ export function AdminPropertyFormPage({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-6 pt-1 text-sm text-white/85">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-sm text-white/85">
               <label className="inline-flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -686,7 +686,7 @@ export function AdminPropertyFormPage({
                 <p className="text-xs text-white/45 mt-1">Supports multiple image selection on phone, tablet, or desktop</p>
               </button>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 {images.map((img, idx) => (
                   <div
                     key={img.id}
@@ -761,17 +761,17 @@ export function AdminPropertyFormPage({
             )}
           </section>
 
-          <div className="flex items-center justify-end gap-3 pt-2 pb-10">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pt-2 pb-4">
             <Link
               to="/admin/properties"
-              className="px-5 py-3 text-sm font-medium text-white/75 border border-white/15 rounded-lg hover:bg-white/5"
+              className="w-full sm:w-auto text-center px-5 py-3 text-sm font-medium text-white/75 border border-white/15 rounded-lg hover:bg-white/5"
             >
               Cancel
             </Link>
             <button
               type="submit"
               disabled={saving || uploading}
-              className="inline-flex items-center gap-2 px-7 py-3 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-sm font-semibold rounded-lg transition-colors disabled:opacity-60 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-sm font-semibold rounded-lg transition-colors disabled:opacity-60 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               {saving ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Property'}

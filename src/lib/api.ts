@@ -1,4 +1,5 @@
 import type {
+  AboutOwner,
   AdminAuthStatus,
   AdminStats,
   InspectionRequest,
@@ -87,6 +88,7 @@ export const api = {
   getSettings: () => apiRequest<SiteSettings>('/api/settings'),
   getServices: () => apiRequest<ServiceItem[]>('/api/services'),
   getTestimonials: () => apiRequest<Testimonial[]>('/api/testimonials'),
+  getOwners: () => apiRequest<AboutOwner[]>('/api/owners'),
   getProperties: (params: Record<string, string | number | boolean | undefined> = {}) => {
     const qs = new URLSearchParams();
     Object.entries(params).forEach(([k, v]) => {
@@ -257,6 +259,20 @@ export const api = {
     apiRequest<SiteSettings>(
       '/api/admin/settings',
       { method: 'PUT', body: JSON.stringify(payload) },
+      true
+    ),
+  adminListOwners: () =>
+    apiRequest<{ owners: AboutOwner[]; needsMigration?: boolean }>(
+      '/api/admin/owners',
+      {},
+      true
+    ),
+  adminUpdateOwners: (
+    owners: Array<{ id?: string; name: string; role: string; bio: string; image: string }>
+  ) =>
+    apiRequest<{ owners: AboutOwner[]; needsMigration?: boolean }>(
+      '/api/admin/owners',
+      { method: 'PUT', body: JSON.stringify({ owners }) },
       true
     ),
 };

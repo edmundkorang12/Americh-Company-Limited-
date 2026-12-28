@@ -438,7 +438,7 @@ export function PropertyDetailPage({ slug, settings }: PropertyDetailPageProps) 
           <h2 className="font-serif text-3xl font-semibold text-[#102B46] mb-8">
             Similar Properties
           </h2>
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
             {similar.map((item) => (
               <PropertyCard key={item.id} property={item} />
             ))}

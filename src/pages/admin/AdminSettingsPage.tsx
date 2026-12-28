@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Plus, Save, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api.ts';
 import { setPageSeo } from '../../lib/format.ts';
 import type { SiteSettings, Testimonial } from '../../types/index.ts';
 import { AdminLayout } from '../../components/layout/AdminLayout.tsx';
+import { AboutOwnersEditor } from '../../components/admin/AboutOwnersEditor.tsx';
 
 interface AdminSettingsPageProps {
   settings: SiteSettings;
@@ -40,13 +41,42 @@ export function AdminSettingsPage({
   const [tQuote, setTQuote] = useState('');
   const [tApproved, setTApproved] = useState(true);
 
+  const dirtyRef = useRef(false);
+
+  useEffect(() => {
+    if (!dirtyRef.current) {
+      setForm({
+        businessName: settings.businessName,
+        businessPhone: settings.businessPhone,
+        whatsappNumber: settings.whatsappNumber,
+        businessEmail: settings.businessEmail,
+        officeAddress: settings.officeAddress,
+        businessHours: settings.businessHours,
+        heroHeading: settings.heroHeading,
+        heroDescription: settings.heroDescription,
+        facebookUrl: settings.facebookUrl,
+        instagramUrl: settings.instagramUrl,
+        linkedinUrl: settings.linkedinUrl,
+      });
+    }
+  }, [settings]);
+
+  const updateField = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => {
+    dirtyRef.current = true;
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
   useEffect(() => {
     setPageSeo('Website Settings | Americh Admin', 'Update dynamic company details and hero content.');
     api
       .adminListTestimonials()
-      .then((res) => setTestimonials(res))
-      .catch(() => {});
-  }, []);
+      .then((res) => setTestimonials(Array.isArray(res) ? res : []))
+      .catch((err: unknown) => {
+        if ((err as { status?: number })?.status === 401) {
+          onLoggedOut();
+        }
+      });
+  }, [onLoggedOut]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,6 +85,7 @@ export function AdminSettingsPage({
     setSuccess('');
     try {
       const updated = await api.adminUpdateSettings(form);
+      dirtyRef.current = false;
       onSettingsUpdated(updated);
       setSuccess('Website settings updated successfully.');
     } catch (err: unknown) {
@@ -83,6 +114,10 @@ export function AdminSettingsPage({
       setTRole('');
       setTQuote('');
     } catch (err: unknown) {
+      if ((err as { status?: number })?.status === 401) {
+        onLoggedOut();
+        return;
+      }
       setError(err instanceof Error ? err.message : 'Unable to add testimonial.');
     }
   };
@@ -92,6 +127,10 @@ export function AdminSettingsPage({
       await api.adminDeleteTestimonial(id);
       setTestimonials((prev) => prev.filter((t) => t.id !== id));
     } catch (err: unknown) {
+      if ((err as { status?: number })?.status === 401) {
+        onLoggedOut();
+        return;
+      }
       setError(err instanceof Error ? err.message : 'Delete failed.');
     }
   };
@@ -106,6 +145,30 @@ export function AdminSettingsPage({
       onLoggedOut={onLoggedOut}
     >
       <div className="max-w-4xl space-y-8">
+        <nav
+          aria-label="Settings sections"
+          className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3"
+        >
+          <a
+            href="#general-settings"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-white transition-colors"
+          >
+            Business & Hero
+          </a>
+          <a
+            href="#about-owners"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#C5A15A]/15 hover:bg-[#C5A15A]/25 text-[#C5A15A] border border-[#C5A15A]/30 transition-colors"
+          >
+            About Owners
+          </a>
+          <a
+            href="#client-testimonials"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-white transition-colors"
+          >
+            Testimonials
+          </a>
+        </nav>
+
         {error && (
           <div className="p-4 rounded-lg bg-red-500/15 border border-red-400/40 text-red-200 text-sm">
             {error}
@@ -118,8 +181,9 @@ export function AdminSettingsPage({
         )}
 
         <form
+          id="general-settings"
           onSubmit={handleSave}
-          className="bg-[#0A1A2B] border border-white/10 rounded-xl p-6 space-y-5"
+          className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 sm:p-6 space-y-5 scroll-mt-20"
         >
           <h2 className="font-sans text-sm font-semibold text-[#C5A15A]">
             Business & Contact Information
@@ -131,7 +195,7 @@ export function AdminSettingsPage({
               <input
                 required
                 value={form.businessName}
-                onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+                onChange={(e) => updateField('businessName', e.target.value)}
                 className={inputCls}
               />
             </div>
@@ -140,7 +204,7 @@ export function AdminSettingsPage({
               <input
                 required
                 value={form.businessPhone}
-                onChange={(e) => setForm({ ...form, businessPhone: e.target.value })}
+                onChange={(e) => updateField('businessPhone', e.target.value)}
                 className={inputCls}
               />
             </div>
@@ -152,7 +216,7 @@ export function AdminSettingsPage({
               <input
                 required
                 value={form.whatsappNumber}
-                onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
+                onChange={(e) => updateField('whatsappNumber', e.target.value)}
                 className={inputCls}
               />
             </div>
@@ -161,7 +225,7 @@ export function AdminSettingsPage({
               <input
                 type="email"
                 value={form.businessEmail}
-                onChange={(e) => setForm({ ...form, businessEmail: e.target.value })}
+                onChange={(e) => updateField('businessEmail', e.target.value)}
                 placeholder="info@yourcompany.com"
                 className={inputCls}
               />
@@ -173,7 +237,7 @@ export function AdminSettingsPage({
               <label className="block text-xs text-white/70 mb-1.5">Office Address</label>
               <input
                 value={form.officeAddress}
-                onChange={(e) => setForm({ ...form, officeAddress: e.target.value })}
+                onChange={(e) => updateField('officeAddress', e.target.value)}
                 placeholder="Enter verified office address"
                 className={inputCls}
               />
@@ -182,7 +246,7 @@ export function AdminSettingsPage({
               <label className="block text-xs text-white/70 mb-1.5">Business Hours</label>
               <input
                 value={form.businessHours}
-                onChange={(e) => setForm({ ...form, businessHours: e.target.value })}
+                onChange={(e) => updateField('businessHours', e.target.value)}
                 placeholder="e.g. Mon – Fri: 8:30 AM – 5:30 PM"
                 className={inputCls}
               />
@@ -198,7 +262,7 @@ export function AdminSettingsPage({
               <input
                 required
                 value={form.heroHeading}
-                onChange={(e) => setForm({ ...form, heroHeading: e.target.value })}
+                onChange={(e) => updateField('heroHeading', e.target.value)}
                 className={inputCls}
               />
             </div>
@@ -208,7 +272,7 @@ export function AdminSettingsPage({
                 required
                 rows={3}
                 value={form.heroDescription}
-                onChange={(e) => setForm({ ...form, heroDescription: e.target.value })}
+                onChange={(e) => updateField('heroDescription', e.target.value)}
                 className="w-full p-3.5 text-sm bg-[#091828] border border-white/15 rounded-lg text-white outline-none focus:border-[#C5A15A]"
               />
             </div>
@@ -221,19 +285,19 @@ export function AdminSettingsPage({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <input
                 value={form.facebookUrl}
-                onChange={(e) => setForm({ ...form, facebookUrl: e.target.value })}
+                onChange={(e) => updateField('facebookUrl', e.target.value)}
                 placeholder="https://facebook.com/..."
                 className={inputCls}
               />
               <input
                 value={form.instagramUrl}
-                onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })}
+                onChange={(e) => updateField('instagramUrl', e.target.value)}
                 placeholder="https://instagram.com/..."
                 className={inputCls}
               />
               <input
                 value={form.linkedinUrl}
-                onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
+                onChange={(e) => updateField('linkedinUrl', e.target.value)}
                 placeholder="https://linkedin.com/..."
                 className={inputCls}
               />
@@ -244,7 +308,7 @@ export function AdminSettingsPage({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60"
             >
               <Save className="w-4 h-4" />
               {saving ? 'Saving...' : 'Save Settings'}
@@ -252,8 +316,14 @@ export function AdminSettingsPage({
           </div>
         </form>
 
+        {/* Editable About Page Owners */}
+        <AboutOwnersEditor onLoggedOut={onLoggedOut} />
+
         {/* Verified Testimonials Manager */}
-        <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-6 space-y-5">
+        <section
+          id="client-testimonials"
+          className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 sm:p-6 space-y-5 scroll-mt-20"
+        >
           <div>
             <h2 className="font-sans text-sm font-semibold text-[#C5A15A]">
               Client Testimonials
@@ -287,7 +357,7 @@ export function AdminSettingsPage({
               placeholder="Client feedback quote..."
               className="w-full p-3 text-sm bg-[#091828] border border-white/15 rounded-lg text-white placeholder-white/35 outline-none focus:border-[#C5A15A]"
             />
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <label className="inline-flex items-center gap-2 text-xs text-white/80 cursor-pointer">
                 <input
                   type="checkbox"
@@ -299,7 +369,7 @@ export function AdminSettingsPage({
               </label>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Testimonial
@@ -310,10 +380,10 @@ export function AdminSettingsPage({
           {testimonials.length > 0 && (
             <div className="divide-y divide-white/10 pt-2">
               {testimonials.map((t) => (
-                <div key={t.id} className="py-3 flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-sm text-white/85 italic">&ldquo;{t.quote}&rdquo;</p>
-                    <p className="text-xs text-[#C5A15A] mt-1">
+                <div key={t.id} className="py-3 flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm text-white/85 italic break-words">&ldquo;{t.quote}&rdquo;</p>
+                    <p className="text-xs text-[#C5A15A] mt-1 break-words">
                       {t.clientName}
                       {t.clientRole ? ` · ${t.clientRole}` : ''}
                       {t.approved ? ' · Approved' : ' · Draft'}
@@ -322,7 +392,7 @@ export function AdminSettingsPage({
                   <button
                     type="button"
                     onClick={() => handleDeleteTestimonial(t.id)}
-                    className="p-1.5 rounded bg-red-500/15 hover:bg-red-500/25 text-red-300 cursor-pointer"
+                    className="p-2 sm:p-1.5 rounded bg-red-500/15 hover:bg-red-500/25 text-red-300 cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

@@ -1,40 +1,68 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { api } from '../lib/api.ts';
 import { setPageSeo } from '../lib/format.ts';
 import { Link } from '../lib/router.tsx';
+import type { AboutOwner } from '../types/index.ts';
 import { SmartImage } from '../components/ui/SmartImage.tsx';
 
-const OWNERS = [
+const DEFAULT_OWNERS: AboutOwner[] = [
   {
+    id: 'owner-1',
     name: 'Kwame Mensah',
     role: 'Co-Founder & Managing Director',
     image: '/src/assets/images/owner_portrait_1_1798307694741.jpg',
     bio: 'Leads strategic direction and residential sales oversight across Americh Co. Ltd.',
-    isSample: true,
+    sortOrder: 0,
   },
   {
+    id: 'owner-2',
     name: 'Abena Osei',
     role: 'Co-Founder & Operations Director',
     image: '/src/assets/images/owner_portrait_2_1798307695328.jpg',
     bio: 'Oversees property management, leasing workflows, and inspection coordination.',
-    isSample: true,
+    sortOrder: 1,
   },
   {
+    id: 'owner-3',
     name: 'Kofi Boateng',
     role: 'Co-Founder & Investment Partner',
     image: '/src/assets/images/owner_portrait_3_1798307696388.jpg',
     bio: 'Guides commercial acquisitions, land sourcing, and diaspora client briefings.',
-    isSample: true,
+    sortOrder: 2,
   },
 ];
 
 export function AboutPage() {
+  const [owners, setOwners] = useState<AboutOwner[]>(DEFAULT_OWNERS);
+
   useEffect(() => {
     setPageSeo(
       'About Americh Co. Ltd | Real Estate Advisory in Ghana',
       'Meet the leadership team and learn about Americh Co. Ltd, our mission, vision, core values, and commitment to responsible property verification in Ghana.'
     );
+    let active = true;
+    api
+      .getOwners()
+      .then((res) => {
+        if (active && Array.isArray(res)) {
+          setOwners(res);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const gridClass =
+    owners.length === 1
+      ? 'max-w-xs mx-auto grid grid-cols-1 gap-4'
+      : owners.length === 2
+        ? 'max-w-xl mx-auto grid grid-cols-2 gap-3 sm:gap-5'
+        : owners.length === 3
+          ? 'max-w-xl sm:max-w-2xl lg:max-w-3xl mx-auto grid grid-cols-[1fr_1.18fr_1fr] items-center gap-2 sm:gap-5'
+          : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 lg:py-16 space-y-12 lg:space-y-14">
@@ -75,69 +103,90 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Leadership & Ownership — 3 compact profiles across */}
-      <section className="pt-10 border-t border-[#E2E7EC]">
-        <div className="mb-6 lg:text-center">
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#102B46]">
-            Meet the Owners
-          </h2>
-        </div>
+      {/* Leadership & Ownership */}
+      {owners.length > 0 && (
+        <section className="pt-10 border-t border-[#E2E7EC]">
+          <div className="mb-6 lg:text-center">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#102B46]">
+              Meet the Owners
+            </h2>
+          </div>
 
-        <div className="max-w-xl sm:max-w-2xl lg:max-w-3xl mx-auto grid grid-cols-[1fr_1.18fr_1fr] items-center gap-2 sm:gap-5">
-          {OWNERS.map((owner, idx) => {
-            const isCenter = idx === 1;
-            return (
-              <article
-                key={owner.name}
-                className={`bg-white border rounded-lg overflow-hidden flex flex-col min-w-0 transition-shadow ${
-                  isCenter
-                    ? 'border-[#C5A15A]/75 shadow-[0_12px_32px_rgba(16,43,70,0.12)] z-10'
-                    : 'border-[#E2E7EC] shadow-sm'
-                }`}
-              >
-                <div
-                  className={`${
-                    isCenter ? 'aspect-[4/4.6]' : 'aspect-square'
-                  } bg-[#F4F6F8] overflow-hidden`}
+          <div className={gridClass}>
+            {owners.map((owner, idx) => {
+              const isCenter = owners.length === 3 && idx === 1;
+              return (
+                <article
+                  key={owner.id || `${owner.name}-${idx}`}
+                  className={`bg-white border rounded-lg overflow-hidden flex flex-col min-w-0 transition-shadow ${
+                    isCenter
+                      ? 'border-[#C5A15A]/75 shadow-[0_12px_32px_rgba(16,43,70,0.12)] z-10'
+                      : 'border-[#E2E7EC] shadow-sm'
+                  }`}
                 >
-                  <SmartImage
-                    src={owner.image}
-                    alt={`${owner.name}, ${owner.role}`}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <div
-                  className={`${
-                    isCenter ? 'p-2.5 sm:p-4' : 'p-2 sm:p-3'
-                  } flex-1 flex flex-col min-w-0`}
-                >
-                  <h3
-                    className={`font-serif font-semibold text-[#102B46] leading-snug truncate ${
-                      isCenter ? 'text-[11px] sm:text-base' : 'text-[10px] sm:text-sm'
-                    }`}
+                  <div
+                    className={`${
+                      isCenter ? 'aspect-[4/4.6]' : 'aspect-square'
+                    } bg-[#F4F6F8] overflow-hidden`}
                   >
-                    {owner.name}
-                  </h3>
-                  <p
-                    className={`font-medium text-[#8F6F2E] mt-0.5 line-clamp-2 leading-tight ${
-                      isCenter ? 'text-[9px] sm:text-xs' : 'text-[8px] sm:text-[11px]'
-                    }`}
+                    <SmartImage
+                      key={owner.image || `empty-${owner.id}`}
+                      src={owner.image}
+                      alt={`${owner.name}, ${owner.role}`}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div
+                    className={`${
+                      isCenter
+                        ? 'p-2.5 sm:p-4'
+                        : owners.length === 3
+                          ? 'p-2 sm:p-3'
+                          : 'p-3 sm:p-4'
+                    } flex-1 flex flex-col min-w-0`}
                   >
-                    {owner.role}
-                  </p>
-                  <p
-                    className={`mt-1 text-[#5A6B7B] leading-snug line-clamp-2 ${
-                      isCenter ? 'text-[9px] sm:text-xs' : 'text-[8px] sm:text-[11px]'
-                    }`}
-                  >
-                    {owner.bio}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+                    <h3
+                      className={`font-serif font-semibold text-[#102B46] leading-snug truncate ${
+                        isCenter
+                          ? 'text-[11px] sm:text-base'
+                          : owners.length === 3
+                            ? 'text-[10px] sm:text-sm'
+                            : 'text-sm sm:text-base'
+                      }`}
+                    >
+                      {owner.name}
+                    </h3>
+                    <p
+                      className={`font-medium text-[#8F6F2E] mt-0.5 line-clamp-2 leading-tight ${
+                        isCenter
+                          ? 'text-[9px] sm:text-xs'
+                          : owners.length === 3
+                            ? 'text-[8px] sm:text-[11px]'
+                            : 'text-[11px] sm:text-xs'
+                      }`}
+                    >
+                      {owner.role}
+                    </p>
+                    {owner.bio && (
+                      <p
+                        className={`mt-1 text-[#5A6B7B] leading-snug line-clamp-2 ${
+                          isCenter
+                            ? 'text-[9px] sm:text-xs'
+                            : owners.length === 3
+                              ? 'text-[8px] sm:text-[11px]'
+                              : 'text-[11px] sm:text-xs'
+                        }`}
+                      >
+                        {owner.bio}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Mission, Vision & Core Values — all styled as compact small cards */}
       <section className="space-y-4">

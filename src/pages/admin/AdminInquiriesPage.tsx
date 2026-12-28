@@ -54,6 +54,10 @@ export function AdminInquiriesPage({ onLoggedOut }: AdminInquiriesPageProps) {
       const updated = await api.adminUpdateInquiry(id, nextStatus);
       setItems((prev) => prev.map((i) => (i.id === id ? updated : i)));
     } catch (err: unknown) {
+      if ((err as { status?: number })?.status === 401) {
+        onLoggedOut();
+        return;
+      }
       setError(err instanceof Error ? err.message : 'Status update failed.');
     }
   };
@@ -65,6 +69,10 @@ export function AdminInquiriesPage({ onLoggedOut }: AdminInquiriesPageProps) {
       setItems((prev) => prev.filter((i) => i.id !== deleteTarget.id));
       setDeleteTarget(null);
     } catch (err: unknown) {
+      if ((err as { status?: number })?.status === 401) {
+        onLoggedOut();
+        return;
+      }
       setError(err instanceof Error ? err.message : 'Delete failed.');
     }
   };
@@ -132,22 +140,22 @@ export function AdminInquiriesPage({ onLoggedOut }: AdminInquiriesPageProps) {
                   <span aria-hidden="true">·</span>
                   <span className="tabular-nums">{formatShortDate(inq.createdAt)}</span>
                 </div>
-                <p className="text-xs text-[#C5A15A] tabular-nums">
+                <p className="text-xs text-[#C5A15A] tabular-nums break-all">
                   {inq.phone}
                   {inq.email ? ` · ${inq.email}` : ''}
                 </p>
                 {inq.propertyTitle && (
-                  <p className="text-xs text-white/75">
+                  <p className="text-xs text-white/75 break-words">
                     Property: <span className="font-medium text-white">{inq.propertyTitle}</span>
                   </p>
                 )}
-                <p className="text-sm text-white/80 leading-relaxed pt-1">{inq.message}</p>
+                <p className="text-sm text-white/80 leading-relaxed pt-1 break-words">{inq.message}</p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 w-full lg:w-auto shrink-0">
                 <select
                   value={inq.status}
                   onChange={(e) => handleStatusChange(inq.id, e.target.value as InquiryStatus)}
-                  className="h-9 px-3 bg-[#091828] border border-white/15 rounded-lg text-xs text-white outline-none focus:border-[#C5A15A]"
+                  className="flex-1 lg:flex-initial h-10 lg:h-9 px-3 bg-[#091828] border border-white/15 rounded-lg text-xs text-white outline-none focus:border-[#C5A15A]"
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>{s}</option>
@@ -156,7 +164,7 @@ export function AdminInquiriesPage({ onLoggedOut }: AdminInquiriesPageProps) {
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(inq)}
-                  className="p-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 cursor-pointer"
+                  className="p-2.5 lg:p-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 cursor-pointer shrink-0"
                   aria-label={`Delete inquiry from ${inq.name}`}
                 >
                   <Trash2 className="w-4 h-4" />

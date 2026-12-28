@@ -56,15 +56,15 @@ export function AdminLayout({
   };
 
   const SidebarContent = (
-    <div className="flex flex-col h-full bg-[#091828] text-white border-r border-white/10">
-      <div className="h-16 px-6 flex items-center justify-between border-b border-white/10">
+    <div className="flex flex-col h-full bg-[#091828] text-white border-r border-white/10 overflow-y-auto">
+      <div className="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
         <Link to="/admin" onClick={() => setSidebarOpen(false)}>
           <AmerichLogo tone="light" />
         </Link>
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden p-1.5 text-white/70 hover:text-white"
+          className="lg:hidden p-1.5 text-white/70 hover:text-white cursor-pointer"
           aria-label="Close menu"
         >
           <X className="w-5 h-5" />
@@ -104,6 +104,7 @@ export function AdminLayout({
           </Link>
           <Link
             to="/"
+            onClick={() => setSidebarOpen(false)}
             className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap"
           >
             <ExternalLink className="w-4 h-4 shrink-0" />
@@ -112,7 +113,7 @@ export function AdminLayout({
         </div>
       </div>
 
-      <div className="p-4 border-t border-white/10">
+      <div className="p-4 border-t border-white/10 shrink-0">
         <button
           type="button"
           onClick={handleLogout}
@@ -126,7 +127,7 @@ export function AdminLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#0D2136] text-white flex">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#0D2136] text-white flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {SidebarContent}
@@ -139,18 +140,18 @@ export function AdminLayout({
             className="absolute inset-0 bg-black/60"
             onClick={() => setSidebarOpen(false)}
           />
-          <div className="relative w-64 max-w-[82vw] h-full">{SidebarContent}</div>
+          <div className="relative w-72 max-w-[85vw] h-full">{SidebarContent}</div>
         </div>
       )}
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 bg-[#0B1E32]/95 backdrop-blur border-b border-white/10 px-4 sm:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 h-16 bg-[#0B1E32]/95 backdrop-blur border-b border-white/10 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-white/80 hover:text-white"
+              className="lg:hidden p-2 -ml-1 text-white/80 hover:text-white shrink-0 cursor-pointer"
               aria-label="Open navigation"
             >
               <Menu className="w-5 h-5" />
@@ -165,12 +166,35 @@ export function AdminLayout({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">{headerAction}</div>
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">{headerAction}</div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 min-w-0 p-3.5 sm:p-6 lg:p-8 pb-24 lg:pb-8 max-w-[1440px] w-full mx-auto">
           {children}
         </main>
+
+        {/* Mobile Bottom Tab Bar for effortless thumb navigation */}
+        <nav
+          aria-label="Admin mobile navigation"
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#091828]/98 backdrop-blur border-t border-white/10 grid grid-cols-5 px-1 pb-[env(safe-area-inset-bottom)]"
+        >
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-[10px] font-medium transition-colors min-w-0 ${
+                  active ? 'text-[#C5A15A]' : 'text-white/60 hover:text-white'
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span className="truncate max-w-full">{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

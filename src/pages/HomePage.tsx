@@ -268,7 +268,7 @@ export function HomePage({ settings }: HomePageProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
             {services.slice(0, 6).map((srv) => (
               <Link
                 key={srv.id}
@@ -282,11 +282,11 @@ export function HomePage({ settings }: HomePageProps) {
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-2 sm:p-3.5 flex flex-col flex-1 min-w-0 overflow-hidden">
-                  <h3 className="font-serif text-[10px] sm:text-sm font-semibold text-white leading-snug line-clamp-2 break-words">
+                <div className="p-3 sm:p-4 flex flex-col flex-1 min-w-0 overflow-hidden">
+                  <h3 className="font-serif text-xs sm:text-base font-semibold text-white leading-snug line-clamp-2 break-words">
                     {srv.title}
                   </h3>
-                  <p className="text-[9px] sm:text-xs text-white/65 mt-1 leading-snug line-clamp-2 break-words">
+                  <p className="text-[11px] sm:text-xs text-white/70 mt-1.5 leading-snug line-clamp-2 break-words">
                     {srv.shortDescription}
                   </p>
                 </div>

@@ -135,10 +135,14 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
   };
 
   useEffect(() => {
-    HERO_SCENES.forEach((scene) => {
-      const img = new Image();
-      img.src = scene.image;
-    });
+    const timer = window.setTimeout(() => {
+      HERO_SCENES.slice(1).forEach((scene) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = scene.image;
+      });
+    }, 1200);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -180,18 +184,13 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
           alt={activeScene.label}
           loading="eager"
           decoding="async"
+          fetchPriority={slideState.tick === 0 ? 'high' : 'auto'}
           referrerPolicy="no-referrer"
           initial={slideState.tick === 0 ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: FADE_DURATION, ease: FADE_EASE }}
           className="relative z-[1] w-full h-full object-cover object-center will-change-[opacity,transform]"
         />
-
-        <div className="sr-only" aria-hidden="true">
-          {HERO_SCENES.map((s) => (
-            <img key={s.id} src={s.image} alt="" loading="eager" decoding="async" />
-          ))}
-        </div>
 
         <div
           className="absolute inset-0 z-[2] bg-gradient-to-t from-[#06111D]/84 via-[#06111D]/18 to-[#06111D]/45"

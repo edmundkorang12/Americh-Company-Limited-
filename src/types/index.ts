@@ -135,6 +135,16 @@ export interface SiteSettings {
   updatedAt: string;
 }
 
+export interface AboutOwner {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+  sortOrder: number;
+  updatedAt?: string;
+}
+
 export interface AdminStats {
   totalProperties: number;
   availableProperties: number;

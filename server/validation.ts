@@ -71,20 +71,30 @@ export function slugify(input: string): string {
     .slice(0, 90);
 }
 
+export function isSafeImagePath(p: string): boolean {
+  if (
+    p.startsWith('/api/uploads/') ||
+    p.startsWith('/src/assets/images/') ||
+    p.startsWith('/assets/')
+  ) {
+    return true;
+  }
+  try {
+    const parsed = new URL(p);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 export const propertyImageInputSchema = z.object({
   id: z.string().optional(),
   path: z
     .string()
     .trim()
     .min(1)
-    .max(500)
-    .refine(
-      (p) =>
-        p.startsWith('/api/uploads/') ||
-        p.startsWith('/src/assets/images/') ||
-        p.startsWith('/assets/'),
-      { message: 'Invalid image path' }
-    ),
+    .max(1000)
+    .refine(isSafeImagePath, { message: 'Invalid image path' }),
   alt: z.string().trim().max(240).default(''),
   sortOrder: z.number().int().min(0).default(0),
   isPrimary: z.boolean().default(false),
@@ -164,6 +174,25 @@ export const testimonialCreateSchema = z.object({
   clientRole: z.string().trim().max(120).default(''),
   quote: z.string().trim().min(10).max(1000),
   approved: z.boolean().default(false),
+});
+
+export const aboutOwnerInputSchema = z.object({
+  id: z.string().trim().max(100).optional(),
+  name: z.string().trim().min(2, 'Owner name must be at least 2 characters').max(100),
+  role: z.string().trim().min(2, 'Owner role/title is required').max(120),
+  bio: z.string().trim().max(600, 'Bio must be 600 characters or fewer').default(''),
+  image: z
+    .string()
+    .trim()
+    .max(1000, 'Image URL is too long')
+    .default('')
+    .refine((val) => !val || isSafeImagePath(val), {
+      message: 'Image must be an uploaded photo or a valid https:// / http:// URL',
+    }),
+});
+
+export const aboutOwnersUpdateSchema = z.object({
+  owners: z.array(aboutOwnerInputSchema).max(12, 'Maximum 12 owner profiles allowed'),
 });
 
 export const adminPasswordSchema = z.object({

@@ -18,9 +18,9 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
     color: #263746;
     background-color: #ffffff;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {

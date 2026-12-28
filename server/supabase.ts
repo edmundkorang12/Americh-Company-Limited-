@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
+  AboutOwner,
   InspectionRequest,
   Inquiry,
   Property,
@@ -27,6 +28,22 @@ function normalizeSupabaseUrl(raw: string | undefined): string {
   return '';
 }
 
+function detectSupabaseKeyRole(key: string): string {
+  if (!key) return '';
+  if (key.startsWith('sb_secret_')) return 'service_role';
+  if (key.startsWith('sb_publishable_')) return 'anon';
+  const parts = key.split('.');
+  if (parts.length !== 3) return '';
+  try {
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as {
+      role?: unknown;
+    };
+    return typeof payload.role === 'string' ? payload.role : '';
+  } catch {
+    return '';
+  }
+}
+
 export function getSupabaseConfig() {
   const url = normalizeSupabaseUrl(
     process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -38,12 +55,15 @@ export function getSupabaseConfig() {
   ).trim();
   const serviceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   const bucket = (process.env.SUPABASE_STORAGE_BUCKET || 'property-images').trim();
+  const adminKeyRole = detectSupabaseKeyRole(serviceRoleKey);
 
   return {
     url,
     anonKey,
     serviceRoleKey,
     bucket,
+    adminKeyRole,
+    serviceRoleValid: Boolean(serviceRoleKey && adminKeyRole !== 'anon'),
     publicEnabled: Boolean(url && (anonKey || serviceRoleKey)),
     adminEnabled: Boolean(url && serviceRoleKey),
   };
@@ -173,6 +193,18 @@ export function mapTestimonialRow(row: Record<string, unknown>): Testimonial {
     quote: String(row.quote ?? ''),
     approved: Boolean(row.approved),
     createdAt: String(row.created_at ?? new Date().toISOString()),
+  };
+}
+
+export function mapOwnerRow(row: Record<string, unknown>): AboutOwner {
+  return {
+    id: String(row.id ?? ''),
+    name: String(row.name ?? ''),
+    role: String(row.role ?? ''),
+    bio: String(row.bio ?? ''),
+    image: String(row.image_url ?? ''),
+    sortOrder: Number(row.sort_order ?? 0),
+    updatedAt: String(row.updated_at ?? new Date().toISOString()),
   };
 }
 

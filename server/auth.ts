@@ -98,9 +98,12 @@ export function clearFailedLogins(req: Request): void {
   loginAttempts.delete(getClientIp(req));
 }
 
-function signTokenPayload(tokenId: string): string {
-  const mac = crypto.createHmac('sha256', runtimeSessionSecret).update(tokenId).digest('hex');
-  return `${tokenId}.${mac}`;
+const revokedTokenHashes = new Set<string>();
+
+function signTokenPayload(tokenId: string, expMs: number): string {
+  const payload = `${tokenId}.${expMs}`;
+  const mac = crypto.createHmac('sha256', runtimeSessionSecret).update(payload).digest('hex');
+  return `${payload}.${mac}`;
 }
 
 function hashToken(rawToken: string): string {
@@ -109,18 +112,23 @@ function hashToken(rawToken: string): string {
 
 export function createSession(): { rawToken: string; expiresAt: string } {
   const tokenId = crypto.randomBytes(32).toString('hex');
-  const rawToken = signTokenPayload(tokenId);
-  const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString();
-  const store = loadStore();
-  const now = Date.now();
-  store.sessions = store.sessions.filter((s) => Date.parse(s.expiresAt) > now);
-  store.sessions.push({
-    id: crypto.randomUUID(),
-    tokenHash: hashToken(rawToken),
-    expiresAt,
-    createdAt: new Date(now).toISOString(),
-  });
-  persistStore(store);
+  const expMs = Date.now() + SESSION_TTL_MS;
+  const rawToken = signTokenPayload(tokenId, expMs);
+  const expiresAt = new Date(expMs).toISOString();
+  try {
+    const store = loadStore();
+    const now = Date.now();
+    store.sessions = store.sessions.filter((s) => Date.parse(s.expiresAt) > now);
+    store.sessions.push({
+      id: crypto.randomUUID(),
+      tokenHash: hashToken(rawToken),
+      expiresAt,
+      createdAt: new Date(now).toISOString(),
+    });
+    persistStore(store);
+  } catch (err) {
+    console.error('Session store persistence skipped:', err);
+  }
   return { rawToken, expiresAt };
 }
 
@@ -155,26 +163,22 @@ function extractToken(req: Request): string | null {
 export function isRequestAuthenticated(req: Request): boolean {
   const rawToken = extractToken(req);
   if (!rawToken) return false;
+  if (revokedTokenHashes.has(hashToken(rawToken))) return false;
   const parts = rawToken.split('.');
-  if (parts.length !== 2) return false;
-  const [tokenId, suppliedMac] = parts;
-  if (!tokenId || !suppliedMac) return false;
-  const expectedMac = crypto.createHmac('sha256', runtimeSessionSecret).update(tokenId).digest('hex');
+  if (parts.length !== 3) return false;
+  const [tokenId, expStr, suppliedMac] = parts;
+  if (!tokenId || !expStr || !suppliedMac) return false;
+  const expMs = Number(expStr);
+  if (!Number.isFinite(expMs) || expMs <= Date.now()) return false;
+  const expectedMac = crypto
+    .createHmac('sha256', runtimeSessionSecret)
+    .update(`${tokenId}.${expStr}`)
+    .digest('hex');
   try {
     const a = Buffer.from(suppliedMac, 'hex');
     const b = Buffer.from(expectedMac, 'hex');
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
   } catch {
-    return false;
-  }
-  const store = loadStore();
-  const targetHash = hashToken(rawToken);
-  const now = Date.now();
-  const session = store.sessions.find((s) => s.tokenHash === targetHash);
-  if (!session) return false;
-  if (Date.parse(session.expiresAt) <= now) {
-    store.sessions = store.sessions.filter((s) => s.id !== session.id);
-    persistStore(store);
     return false;
   }
   return true;
@@ -184,11 +188,16 @@ export function revokeSession(req: Request): void {
   const rawToken = extractToken(req);
   if (!rawToken) return;
   const targetHash = hashToken(rawToken);
-  const store = loadStore();
-  const before = store.sessions.length;
-  store.sessions = store.sessions.filter((s) => s.tokenHash !== targetHash);
-  if (store.sessions.length !== before) {
-    persistStore(store);
+  revokedTokenHashes.add(targetHash);
+  try {
+    const store = loadStore();
+    const before = store.sessions.length;
+    store.sessions = store.sessions.filter((s) => s.tokenHash !== targetHash);
+    if (store.sessions.length !== before) {
+      persistStore(store);
+    }
+  } catch {
+    // in-memory revocation still applies
   }
 }
 

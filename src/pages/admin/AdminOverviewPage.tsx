@@ -61,7 +61,7 @@ export function AdminOverviewPage({ onLoggedOut }: AdminOverviewPageProps) {
       )}
 
       {/* 7 KPI Metrics */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
         {[
           { label: 'Total Properties', value: stats?.totalProperties ?? '—' },
           { label: 'Available', value: stats?.availableProperties ?? '—' },
@@ -73,11 +73,11 @@ export function AdminOverviewPage({ onLoggedOut }: AdminOverviewPageProps) {
         ].map((metric) => (
           <div
             key={metric.label}
-            className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4"
+            className="min-w-0 bg-[#0A1A2B] border border-white/10 rounded-xl p-3.5 sm:p-4"
           >
-            <p className="text-xs text-white/55 truncate">{metric.label}</p>
+            <p className="text-[11px] sm:text-xs text-white/55 truncate">{metric.label}</p>
             <p
-              className={`mt-2 text-2xl font-semibold tabular-nums ${
+              className={`mt-1.5 sm:mt-2 text-xl sm:text-2xl font-semibold tabular-nums ${
                 metric.accent ? 'text-[#C5A15A]' : 'text-white'
               }`}
             >
@@ -88,36 +88,36 @@ export function AdminOverviewPage({ onLoggedOut }: AdminOverviewPageProps) {
       </div>
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
         <Link
           to="/admin/properties"
-          className="bg-[#0A1A2B] hover:bg-[#102840] border border-white/10 rounded-xl p-2.5 sm:p-4 flex items-center justify-between gap-2 transition-colors min-w-0"
+          className="bg-[#0A1A2B] hover:bg-[#102840] border border-white/10 rounded-xl p-3.5 sm:p-4 flex items-center justify-between gap-2 transition-colors min-w-0"
         >
           <div className="min-w-0">
-            <p className="text-[11px] sm:text-sm font-semibold text-white truncate">Manage Listings</p>
-            <p className="hidden sm:block text-xs text-white/55 mt-0.5 truncate">Edit prices, photos, and status</p>
+            <p className="text-sm font-semibold text-white truncate">Manage Listings</p>
+            <p className="text-xs text-white/55 mt-0.5 truncate">Edit prices, photos, and status</p>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A15A] shrink-0" />
+          <ArrowRight className="w-4 h-4 text-[#C5A15A] shrink-0" />
         </Link>
         <Link
           to="/admin/inquiries"
-          className="bg-[#0A1A2B] hover:bg-[#102840] border border-white/10 rounded-xl p-2.5 sm:p-4 flex items-center justify-between gap-2 transition-colors min-w-0"
+          className="bg-[#0A1A2B] hover:bg-[#102840] border border-white/10 rounded-xl p-3.5 sm:p-4 flex items-center justify-between gap-2 transition-colors min-w-0"
         >
           <div className="min-w-0">
-            <p className="text-[11px] sm:text-sm font-semibold text-white truncate">Inquiries</p>
-            <p className="hidden sm:block text-xs text-white/55 mt-0.5 truncate">Follow up and update pipeline status</p>
+            <p className="text-sm font-semibold text-white truncate">Inquiries</p>
+            <p className="text-xs text-white/55 mt-0.5 truncate">Follow up and update pipeline status</p>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A15A] shrink-0" />
+          <ArrowRight className="w-4 h-4 text-[#C5A15A] shrink-0" />
         </Link>
         <Link
           to="/admin/settings"
-          className="bg-[#0A1A2B] hover:bg-[#102840] border border-white/10 rounded-xl p-2.5 sm:p-4 flex items-center justify-between gap-2 transition-colors min-w-0"
+          className="bg-[#0A1A2B] hover:bg-[#102840] border border-white/10 rounded-xl p-3.5 sm:p-4 flex items-center justify-between gap-2 transition-colors min-w-0"
         >
           <div className="min-w-0">
-            <p className="text-[11px] sm:text-sm font-semibold text-white truncate">Site Settings</p>
-            <p className="hidden sm:block text-xs text-white/55 mt-0.5 truncate">Update phone, email, address & hero copy</p>
+            <p className="text-sm font-semibold text-white truncate">Site Settings</p>
+            <p className="text-xs text-white/55 mt-0.5 truncate">Update phone, email, address & hero copy</p>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A15A] shrink-0" />
+          <ArrowRight className="w-4 h-4 text-[#C5A15A] shrink-0" />
         </Link>
       </div>
 
@@ -140,9 +140,9 @@ export function AdminOverviewPage({ onLoggedOut }: AdminOverviewPageProps) {
                   <Link
                     key={prop.id}
                     to={`/admin/properties/${prop.id}/edit`}
-                    className="flex items-center gap-4 p-4 hover:bg-white/[0.03] transition-colors"
+                    className="flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 hover:bg-white/[0.03] transition-colors min-w-0"
                   >
-                    <div className="w-16 h-12 rounded-md overflow-hidden bg-[#102B46] shrink-0">
+                    <div className="w-14 h-11 sm:w-16 sm:h-12 rounded-md overflow-hidden bg-[#102B46] shrink-0">
                       <SmartImage src={img?.path} alt={prop.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -150,8 +150,11 @@ export function AdminOverviewPage({ onLoggedOut }: AdminOverviewPageProps) {
                       <p className="text-xs text-white/55 truncate">
                         {prop.location} · {prop.status} · {prop.published ? 'Published' : 'Draft'}
                       </p>
+                      <p className="sm:hidden text-xs font-semibold text-[#C5A15A] tabular-nums mt-0.5">
+                        {formatPrice(prop.price, prop.currency)}
+                      </p>
                     </div>
-                    <span className="text-sm font-semibold text-[#C5A15A] tabular-nums whitespace-nowrap">
+                    <span className="hidden sm:inline text-sm font-semibold text-[#C5A15A] tabular-nums whitespace-nowrap shrink-0">
                       {formatPrice(prop.price, prop.currency)}
                     </span>
                   </Link>
