@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { api } from './lib/api.ts';
 import { RouterProvider, useRouter } from './lib/router.tsx';
@@ -11,21 +11,64 @@ import type { SiteSettings } from './types/index.ts';
 import { PublicLayout } from './components/layout/PublicLayout.tsx';
 import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx';
 import { HomePage } from './pages/HomePage.tsx';
-import { PropertiesPage } from './pages/PropertiesPage.tsx';
-import { PropertyDetailPage } from './pages/PropertyDetailPage.tsx';
-import { AboutPage } from './pages/AboutPage.tsx';
-import { ServicesPage } from './pages/ServicesPage.tsx';
-import { InvestmentsPage } from './pages/InvestmentsPage.tsx';
-import { InspectionPage } from './pages/InspectionPage.tsx';
-import { ContactPage } from './pages/ContactPage.tsx';
-import { NotFoundPage, PrivacyPage, TermsPage } from './pages/LegalPages.tsx';
-import { AdminLoginPage } from './pages/admin/AdminLoginPage.tsx';
-import { AdminOverviewPage } from './pages/admin/AdminOverviewPage.tsx';
-import { AdminPropertiesPage } from './pages/admin/AdminPropertiesPage.tsx';
-import { AdminPropertyFormPage } from './pages/admin/AdminPropertyFormPage.tsx';
-import { AdminInquiriesPage } from './pages/admin/AdminInquiriesPage.tsx';
-import { AdminInspectionsPage } from './pages/admin/AdminInspectionsPage.tsx';
-import { AdminSettingsPage } from './pages/admin/AdminSettingsPage.tsx';
+
+// Lazy-load secondary public pages and the entire admin panel so visitors only
+// download the code for the page they open.
+const PropertiesPage = lazy(() =>
+  import('./pages/PropertiesPage.tsx').then((m) => ({ default: m.PropertiesPage }))
+);
+const PropertyDetailPage = lazy(() =>
+  import('./pages/PropertyDetailPage.tsx').then((m) => ({ default: m.PropertyDetailPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage.tsx').then((m) => ({ default: m.AboutPage }))
+);
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage.tsx').then((m) => ({ default: m.ServicesPage }))
+);
+const InvestmentsPage = lazy(() =>
+  import('./pages/InvestmentsPage.tsx').then((m) => ({ default: m.InvestmentsPage }))
+);
+const InspectionPage = lazy(() =>
+  import('./pages/InspectionPage.tsx').then((m) => ({ default: m.InspectionPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage.tsx').then((m) => ({ default: m.ContactPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/LegalPages.tsx').then((m) => ({ default: m.NotFoundPage }))
+);
+const PrivacyPage = lazy(() =>
+  import('./pages/LegalPages.tsx').then((m) => ({ default: m.PrivacyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/LegalPages.tsx').then((m) => ({ default: m.TermsPage }))
+);
+const AdminLoginPage = lazy(() =>
+  import('./pages/admin/AdminLoginPage.tsx').then((m) => ({ default: m.AdminLoginPage }))
+);
+const AdminOverviewPage = lazy(() =>
+  import('./pages/admin/AdminOverviewPage.tsx').then((m) => ({ default: m.AdminOverviewPage }))
+);
+const AdminPropertiesPage = lazy(() =>
+  import('./pages/admin/AdminPropertiesPage.tsx').then((m) => ({ default: m.AdminPropertiesPage }))
+);
+const AdminPropertyFormPage = lazy(() =>
+  import('./pages/admin/AdminPropertyFormPage.tsx').then((m) => ({
+    default: m.AdminPropertyFormPage,
+  }))
+);
+const AdminInquiriesPage = lazy(() =>
+  import('./pages/admin/AdminInquiriesPage.tsx').then((m) => ({ default: m.AdminInquiriesPage }))
+);
+const AdminInspectionsPage = lazy(() =>
+  import('./pages/admin/AdminInspectionsPage.tsx').then((m) => ({
+    default: m.AdminInspectionsPage,
+  }))
+);
+const AdminSettingsPage = lazy(() =>
+  import('./pages/admin/AdminSettingsPage.tsx').then((m) => ({ default: m.AdminSettingsPage }))
+);
 
 const DEFAULT_SETTINGS: SiteSettings = {
   businessName: 'Americh Co. Ltd',
@@ -104,11 +147,18 @@ function AppShell() {
       );
     }
 
+    const adminFallback = (
+      <div className="min-h-screen bg-[#091828] text-white/70 flex items-center justify-center text-sm">
+        Loading admin panel...
+      </div>
+    );
+
+    let adminView;
     if (pathname === '/admin/login') {
       if (authenticated) {
         return null;
       }
-      return (
+      adminView = (
         <AdminLoginPage
           setupRequired={setupRequired}
           envConfigured={envConfigured}
@@ -118,10 +168,8 @@ function AppShell() {
           }}
         />
       );
-    }
-
-    if (!authenticated) {
-      return (
+    } else if (!authenticated) {
+      adminView = (
         <AdminLoginPage
           setupRequired={setupRequired}
           envConfigured={envConfigured}
@@ -131,43 +179,39 @@ function AppShell() {
           }}
         />
       );
+    } else if (pathname === '/admin') {
+      adminView = <AdminOverviewPage onLoggedOut={handleLoggedOut} />;
+    } else if (pathname === '/admin/properties') {
+      adminView = <AdminPropertiesPage onLoggedOut={handleLoggedOut} />;
+    } else if (pathname === '/admin/properties/new') {
+      adminView = <AdminPropertyFormPage onLoggedOut={handleLoggedOut} />;
+    } else {
+      const editMatch = pathname.match(/^\/admin\/properties\/([^/]+)\/edit$/);
+      if (editMatch) {
+        adminView = (
+          <AdminPropertyFormPage
+            propertyId={decodeURIComponent(editMatch[1])}
+            onLoggedOut={handleLoggedOut}
+          />
+        );
+      } else if (pathname === '/admin/inquiries') {
+        adminView = <AdminInquiriesPage onLoggedOut={handleLoggedOut} />;
+      } else if (pathname === '/admin/inspections') {
+        adminView = <AdminInspectionsPage onLoggedOut={handleLoggedOut} />;
+      } else if (pathname === '/admin/settings') {
+        adminView = (
+          <AdminSettingsPage
+            settings={settings}
+            onSettingsUpdated={(next) => setSettings(next)}
+            onLoggedOut={handleLoggedOut}
+          />
+        );
+      } else {
+        adminView = <AdminOverviewPage onLoggedOut={handleLoggedOut} />;
+      }
     }
 
-    if (pathname === '/admin') {
-      return <AdminOverviewPage onLoggedOut={handleLoggedOut} />;
-    }
-    if (pathname === '/admin/properties') {
-      return <AdminPropertiesPage onLoggedOut={handleLoggedOut} />;
-    }
-    if (pathname === '/admin/properties/new') {
-      return <AdminPropertyFormPage onLoggedOut={handleLoggedOut} />;
-    }
-    const editMatch = pathname.match(/^\/admin\/properties\/([^/]+)\/edit$/);
-    if (editMatch) {
-      return (
-        <AdminPropertyFormPage
-          propertyId={decodeURIComponent(editMatch[1])}
-          onLoggedOut={handleLoggedOut}
-        />
-      );
-    }
-    if (pathname === '/admin/inquiries') {
-      return <AdminInquiriesPage onLoggedOut={handleLoggedOut} />;
-    }
-    if (pathname === '/admin/inspections') {
-      return <AdminInspectionsPage onLoggedOut={handleLoggedOut} />;
-    }
-    if (pathname === '/admin/settings') {
-      return (
-        <AdminSettingsPage
-          settings={settings}
-          onSettingsUpdated={(next) => setSettings(next)}
-          onLoggedOut={handleLoggedOut}
-        />
-      );
-    }
-
-    return <AdminOverviewPage onLoggedOut={handleLoggedOut} />;
+    return <Suspense fallback={adminFallback}>{adminView}</Suspense>;
   }
 
   // Public routes
@@ -203,7 +247,19 @@ function AppShell() {
     content = <NotFoundPage />;
   }
 
-  return <PublicLayout settings={settings}>{content}</PublicLayout>;
+  return (
+    <PublicLayout settings={settings}>
+      <Suspense
+        fallback={
+          <div className="min-h-[50vh] flex items-center justify-center text-sm text-[#5A6B7B]">
+            Loading page...
+          </div>
+        }
+      >
+        {content}
+      </Suspense>
+    </PublicLayout>
+  );
 }
 
 export default function App() {
