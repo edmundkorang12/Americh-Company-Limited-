@@ -268,7 +268,7 @@ export function HomePage({ settings }: HomePageProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
             {services.slice(0, 6).map((srv) => (
               <Link
                 key={srv.id}
