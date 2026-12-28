@@ -148,7 +148,7 @@ export function PropertyDetailPage({ slug, settings }: PropertyDetailPageProps) 
       : '';
 
   return (
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-14">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-7 sm:py-10 lg:py-14">
       <Link
         to="/properties"
         className="inline-flex items-center gap-2 text-sm text-[#5A6B7B] hover:text-[#102B46] mb-6"
@@ -236,18 +236,18 @@ export function PropertyDetailPage({ slug, settings }: PropertyDetailPageProps) 
               )}
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#102B46] leading-tight">
+            <h1 className="font-serif text-2xl sm:text-4xl font-semibold text-[#102B46] leading-tight break-words">
               {property.title}
             </h1>
-            <p className="mt-2 inline-flex items-center gap-1.5 text-base text-[#5A6B7B]">
-              <MapPin className="w-4 h-4 text-[#C5A15A]" />
-              {property.location} · {property.region}
+            <p className="mt-2 inline-flex items-center gap-1.5 text-sm sm:text-base text-[#5A6B7B]">
+              <MapPin className="w-4 h-4 text-[#C5A15A] shrink-0" />
+              <span>{property.location} · {property.region}</span>
             </p>
 
-            <div className="mt-5 text-3xl font-semibold text-[#102B46] tabular-nums">
+            <div className="mt-4 sm:mt-5 text-2xl sm:text-3xl font-semibold text-[#102B46] tabular-nums">
               {formatPrice(property.price, property.currency)}
               {priceSuffix && (
-                <span className="text-base font-normal text-[#5A6B7B]">{priceSuffix}</span>
+                <span className="text-sm sm:text-base font-normal text-[#5A6B7B]">{priceSuffix}</span>
               )}
             </div>
           </div>
@@ -334,7 +334,7 @@ export function PropertyDetailPage({ slug, settings }: PropertyDetailPageProps) 
 
         {/* Sticky Inquiry & Actions Column */}
         <aside className="lg:col-span-4">
-          <div className="sticky top-24 bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-xl p-6 space-y-5">
+          <div className="lg:sticky lg:top-24 bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-xl p-4 sm:p-6 space-y-5">
             <h2 className="font-serif text-2xl font-semibold text-[#102B46]">
               Inquire About This Property
             </h2>

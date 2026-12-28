@@ -39,43 +39,43 @@ export function PropertyCard({ property }: PropertyCardProps) {
         )}
       </div>
 
-      <div className="flex flex-col flex-1 p-2 sm:p-3.5 min-w-0">
+      <div className="flex flex-col flex-1 p-2.5 sm:p-3.5 min-w-0">
         {/* Price first like compact reference card */}
-        <p className="text-[11px] sm:text-base font-semibold text-[#102B46] tabular-nums truncate leading-tight">
+        <p className="text-xs sm:text-base font-semibold text-[#102B46] tabular-nums truncate leading-tight">
           {formatPrice(property.price, property.currency)}
           {priceSuffix && (
-            <span className="text-[9px] sm:text-xs font-normal text-[#5A6B7B]">{priceSuffix}</span>
+            <span className="text-[10px] sm:text-xs font-normal text-[#5A6B7B]">{priceSuffix}</span>
           )}
         </p>
 
-        <h3 className="font-serif text-[11px] sm:text-sm font-semibold text-[#102B46] leading-snug mt-0.5 line-clamp-1 group-hover:text-[#193E63] transition-colors">
+        <h3 className="font-serif text-xs sm:text-sm font-semibold text-[#102B46] leading-snug mt-0.5 line-clamp-1 group-hover:text-[#193E63] transition-colors">
           {property.title}
         </h3>
 
-        <p className="mt-0.5 inline-flex items-center gap-0.5 sm:gap-1 text-[9px] sm:text-[11px] text-[#5A6B7B] min-w-0">
+        <p className="mt-0.5 inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-[#5A6B7B] min-w-0">
           <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#C5A15A] shrink-0" />
           <span className="truncate">{property.location}</span>
         </p>
 
         {/* Concise short description visible on homepage & catalogue */}
-        <p className="mt-1 text-[9px] sm:text-xs text-[#5A6B7B] leading-snug line-clamp-2">
+        <p className="mt-1 text-[10px] sm:text-xs text-[#5A6B7B] leading-snug line-clamp-2">
           {property.description}
         </p>
       </div>
 
       {/* Deep Navy bottom metadata band (beds, baths, size & category) */}
-      <div className="mt-auto bg-[#102B46] text-white px-2 sm:px-3.5 py-2 sm:py-2.5 min-w-0">
-        <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5 text-[8px] sm:text-[11px] text-white/90 tabular-nums">
+      <div className="mt-auto bg-[#102B46] text-white px-2.5 sm:px-3.5 py-2 sm:py-2.5 min-w-0">
+        <div className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-0.5 text-[10px] sm:text-[11px] text-white/90 tabular-nums">
           {property.bedrooms !== null && (
-            <span className="inline-flex items-center gap-0.5 sm:gap-1">
-              <BedDouble className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#C5A15A] shrink-0" />
+            <span className="inline-flex items-center gap-1">
+              <BedDouble className="w-3 h-3 text-[#C5A15A] shrink-0" />
               {property.bedrooms}
               <span className="hidden sm:inline">{property.bedrooms === 1 ? 'Bed' : 'Beds'}</span>
             </span>
           )}
           {property.bathrooms !== null && (
-            <span className="inline-flex items-center gap-0.5 sm:gap-1">
-              <Bath className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#C5A15A] shrink-0" />
+            <span className="inline-flex items-center gap-1">
+              <Bath className="w-3 h-3 text-[#C5A15A] shrink-0" />
               {property.bathrooms}
               <span className="hidden sm:inline">{property.bathrooms === 1 ? 'Bath' : 'Baths'}</span>
             </span>
@@ -88,7 +88,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           )}
         </div>
 
-        <div className="mt-1 sm:mt-1.5 pt-1 border-t border-white/15 flex items-center justify-between gap-1 text-[8px] sm:text-[11px] text-white/80 truncate">
+        <div className="mt-1 sm:mt-1.5 pt-1 border-t border-white/15 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-white/80 truncate">
           <span className="truncate">
             {property.category} · {property.transactionType}
             {property.verificationStatus === 'Verified' ? ' · Verified' : ''}

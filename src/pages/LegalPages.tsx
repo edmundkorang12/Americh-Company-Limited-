@@ -12,9 +12,9 @@ export function PrivacyPage() {
   }, []);
 
   return (
-    <article className="max-w-3xl mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-6 text-[#263746]">
+    <article className="max-w-3xl mx-auto px-4 sm:px-8 py-10 lg:py-20 space-y-6 text-[#263746]">
       <p className="text-xs font-semibold text-[#8F6F2E]">Legal Information · Initial Draft for Review</p>
-      <h1 className="font-serif text-4xl font-semibold text-[#102B46]">Privacy Policy</h1>
+      <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#102B46]">Privacy Policy</h1>
       <p className="text-sm text-[#5A6B7B]">
         This initial policy template is provided for Americh Co. Ltd to review and customize with legal counsel prior to commercial launch.
       </p>
@@ -59,9 +59,9 @@ export function TermsPage() {
   }, []);
 
   return (
-    <article className="max-w-3xl mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-6 text-[#263746]">
+    <article className="max-w-3xl mx-auto px-4 sm:px-8 py-10 lg:py-20 space-y-6 text-[#263746]">
       <p className="text-xs font-semibold text-[#8F6F2E]">Legal Information · Initial Draft for Review</p>
-      <h1 className="font-serif text-4xl font-semibold text-[#102B46]">Terms of Use</h1>
+      <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#102B46]">Terms of Use</h1>
       <p className="text-sm text-[#5A6B7B]">
         This initial terms template is provided for Americh Co. Ltd to review and customize with legal counsel prior to commercial launch.
       </p>
@@ -96,15 +96,15 @@ export function NotFoundPage() {
   }, []);
 
   return (
-    <div className="max-w-2xl mx-auto px-5 py-28 text-center">
+    <div className="max-w-2xl mx-auto px-4 sm:px-5 py-20 sm:py-28 text-center">
       <p className="text-xs font-semibold text-[#8F6F2E] mb-3 tabular-nums">404</p>
-      <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#102B46]">
+      <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#102B46]">
         Page Not Found
       </h1>
       <p className="mt-4 text-sm sm:text-base text-[#5A6B7B]">
         The page you are looking for may have moved or no longer exists.
       </p>
-      <div className="mt-8 flex justify-center gap-3">
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           to="/"
           className="inline-flex items-center gap-2 px-6 py-3 bg-[#102B46] text-white text-sm font-medium rounded-md hover:bg-[#193E63]"

@@ -84,7 +84,7 @@ export function AdminInquiriesPage({ onLoggedOut }: AdminInquiriesPageProps) {
       onLoggedOut={onLoggedOut}
     >
       <div className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="relative flex-1 max-w-md">
+        <div className="relative flex-1 w-full lg:max-w-md">
           <Search className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -130,7 +130,7 @@ export function AdminInquiriesPage({ onLoggedOut }: AdminInquiriesPageProps) {
           {items.map((inq) => (
             <div
               key={inq.id}
-              className="bg-[#0A1A2B] border border-white/10 rounded-xl p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4"
+              className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4"
             >
               <div className="space-y-1.5 min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/55">
@@ -182,7 +182,7 @@ export function AdminInquiriesPage({ onLoggedOut }: AdminInquiriesPageProps) {
             <p className="text-sm text-white/70">
               Remove the inquiry from <strong>{deleteTarget.name}</strong> permanently?
             </p>
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}

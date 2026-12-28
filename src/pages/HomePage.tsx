@@ -224,7 +224,7 @@ export function HomePage({ settings }: HomePageProps) {
           <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#102B46] mb-6">
             Property Categories
           </h2>
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-5">
             {CATEGORY_TILES.map((cat) => (
               <Link
                 key={cat.name}
@@ -238,11 +238,11 @@ export function HomePage({ settings }: HomePageProps) {
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-2 sm:p-3 min-w-0 overflow-hidden">
-                  <h3 className="font-serif text-[11px] sm:text-sm font-semibold text-[#102B46] truncate">
+                <div className="p-2.5 sm:p-3 min-w-0 overflow-hidden">
+                  <h3 className="font-serif text-xs sm:text-sm font-semibold text-[#102B46] truncate">
                     {cat.name}
                   </h3>
-                  <p className="text-[9px] sm:text-xs text-[#5A6B7B] truncate mt-0.5">
+                  <p className="text-[11px] sm:text-xs text-[#5A6B7B] truncate mt-0.5">
                     {cat.subtitle}
                   </p>
                 </div>
@@ -297,20 +297,20 @@ export function HomePage({ settings }: HomePageProps) {
       </section>
 
       {/* 6. Compact Investment Advisory Highlight */}
-      <MotionSection className="max-w-7xl mx-auto px-4 sm:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-12 gap-4 sm:gap-8 items-center bg-[#F4F6F8] border border-[#E2E7EC] rounded-xl overflow-hidden">
-          <div className="col-span-5 sm:col-span-6 h-full min-h-[160px] sm:min-h-[260px] relative overflow-hidden">
+      <MotionSection className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-0 sm:gap-8 items-center bg-[#F4F6F8] border border-[#E2E7EC] rounded-xl overflow-hidden">
+          <div className="sm:col-span-6 aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[260px] relative overflow-hidden">
             <SmartImage
               src={INVEST_IMG}
               alt="Serviced residential land plot in Aburi"
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
-          <div className="col-span-7 sm:col-span-6 py-4 pr-4 sm:py-8 sm:pr-8 min-w-0">
-            <h2 className="font-serif text-lg sm:text-3xl font-semibold text-[#102B46] leading-tight">
+          <div className="sm:col-span-6 p-5 sm:py-8 sm:pl-0 sm:pr-8 min-w-0">
+            <h2 className="font-serif text-xl sm:text-3xl font-semibold text-[#102B46] leading-tight">
               Property Investment Advisory
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-[#5A6B7B] leading-relaxed line-clamp-3">
+            <p className="mt-2 text-xs sm:text-sm text-[#5A6B7B] leading-relaxed">
               Clear guidance for local, diaspora, and international buyers exploring land, homes, and commercial assets in Ghana.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -329,23 +329,23 @@ export function HomePage({ settings }: HomePageProps) {
       {/* 7. Client Confidence */}
       <MotionSection className="max-w-7xl mx-auto px-4 sm:px-8 pb-12 lg:pb-16">
         {testimonials.length > 0 ? (
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
             {testimonials.slice(0, 3).map((t) => (
               <blockquote
                 key={t.id}
-                className="bg-white border border-[#E2E7EC] rounded-lg p-2.5 sm:p-4 flex flex-col justify-between min-w-0"
+                className="bg-white border border-[#E2E7EC] rounded-lg p-4 flex flex-col justify-between min-w-0"
               >
-                <p className="text-[9px] sm:text-xs text-[#263746] leading-snug italic line-clamp-3">
+                <p className="text-xs sm:text-sm text-[#263746] leading-relaxed italic line-clamp-4">
                   &ldquo;{t.quote}&rdquo;
                 </p>
-                <footer className="mt-2 pt-2 border-t border-[#E2E7EC]">
-                  <p className="text-[10px] sm:text-xs font-semibold text-[#102B46] truncate">{t.clientName}</p>
+                <footer className="mt-2.5 pt-2 border-t border-[#E2E7EC]">
+                  <p className="text-xs font-semibold text-[#102B46] truncate">{t.clientName}</p>
                 </footer>
               </blockquote>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
             {[
               { title: 'Verified Only', body: 'Status shown only after confirmation.' },
               { title: 'Guided Viewings', body: 'In-person or remote inspections.' },
@@ -353,12 +353,12 @@ export function HomePage({ settings }: HomePageProps) {
             ].map((item) => (
               <div
                 key={item.title}
-                className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-2.5 sm:p-4 min-w-0"
+                className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-4 min-w-0"
               >
-                <h3 className="font-serif text-[11px] sm:text-sm font-semibold text-[#102B46] truncate">
+                <h3 className="font-serif text-sm font-semibold text-[#102B46]">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 text-[9px] sm:text-xs text-[#5A6B7B] leading-snug line-clamp-2">
+                <p className="mt-1 text-xs text-[#5A6B7B] leading-snug">
                   {item.body}
                 </p>
               </div>
@@ -369,7 +369,7 @@ export function HomePage({ settings }: HomePageProps) {
 
       {/* 8. Compact Inspection CTA */}
       <MotionSection className="max-w-7xl mx-auto px-4 sm:px-8 pb-14 lg:pb-20">
-        <div className="bg-[#102B46] rounded-xl p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="bg-[#102B46] rounded-xl p-5 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
               Schedule a Property Inspection
@@ -378,10 +378,10 @@ export function HomePage({ settings }: HomePageProps) {
               Pick a convenient date and speak directly with our team.
             </p>
           </div>
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0 w-full sm:w-auto">
             <Link
               to="/inspection"
-              className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 bg-[#C5A15A] hover:bg-[#B08E48] text-[#0B1E32] text-xs sm:text-sm font-semibold rounded-[50px] transition-colors whitespace-nowrap"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 bg-[#C5A15A] hover:bg-[#B08E48] text-[#0B1E32] text-xs sm:text-sm font-semibold rounded-[50px] transition-colors whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5" />
               Book Inspection
@@ -390,7 +390,7 @@ export function HomePage({ settings }: HomePageProps) {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-medium rounded-[50px] transition-colors whitespace-nowrap"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-medium rounded-[50px] transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#C5A15A]" />
               Chat

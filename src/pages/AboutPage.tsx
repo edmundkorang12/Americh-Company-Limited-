@@ -59,10 +59,10 @@ export function AboutPage() {
     owners.length === 1
       ? 'max-w-xs mx-auto grid grid-cols-1 gap-4'
       : owners.length === 2
-        ? 'max-w-xl mx-auto grid grid-cols-2 gap-3 sm:gap-5'
+        ? 'max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5'
         : owners.length === 3
-          ? 'max-w-xl sm:max-w-2xl lg:max-w-3xl mx-auto grid grid-cols-[1fr_1.18fr_1fr] items-center gap-2 sm:gap-5'
-          : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5';
+          ? 'max-w-xs mx-auto sm:max-w-2xl lg:max-w-3xl grid grid-cols-1 sm:grid-cols-[1fr_1.18fr_1fr] items-center gap-4 sm:gap-5'
+          : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 lg:py-16 space-y-12 lg:space-y-14">
@@ -139,42 +139,42 @@ export function AboutPage() {
                   <div
                     className={`${
                       isCenter
-                        ? 'p-2.5 sm:p-4'
+                        ? 'p-4'
                         : owners.length === 3
-                          ? 'p-2 sm:p-3'
-                          : 'p-3 sm:p-4'
+                          ? 'p-4 sm:p-3'
+                          : 'p-4'
                     } flex-1 flex flex-col min-w-0`}
                   >
                     <h3
-                      className={`font-serif font-semibold text-[#102B46] leading-snug truncate ${
+                      className={`font-serif font-semibold text-[#102B46] leading-snug sm:truncate ${
                         isCenter
-                          ? 'text-[11px] sm:text-base'
+                          ? 'text-base'
                           : owners.length === 3
-                            ? 'text-[10px] sm:text-sm'
-                            : 'text-sm sm:text-base'
+                            ? 'text-base sm:text-sm'
+                            : 'text-base'
                       }`}
                     >
                       {owner.name}
                     </h3>
                     <p
-                      className={`font-medium text-[#8F6F2E] mt-0.5 line-clamp-2 leading-tight ${
+                      className={`font-medium text-[#8F6F2E] mt-0.5 leading-tight ${
                         isCenter
-                          ? 'text-[9px] sm:text-xs'
+                          ? 'text-xs'
                           : owners.length === 3
-                            ? 'text-[8px] sm:text-[11px]'
-                            : 'text-[11px] sm:text-xs'
+                            ? 'text-xs sm:text-[11px]'
+                            : 'text-xs'
                       }`}
                     >
                       {owner.role}
                     </p>
                     {owner.bio && (
                       <p
-                        className={`mt-1 text-[#5A6B7B] leading-snug line-clamp-2 ${
+                        className={`mt-1.5 text-[#5A6B7B] leading-snug sm:line-clamp-3 ${
                           isCenter
-                            ? 'text-[9px] sm:text-xs'
+                            ? 'text-xs'
                             : owners.length === 3
-                              ? 'text-[8px] sm:text-[11px]'
-                              : 'text-[11px] sm:text-xs'
+                              ? 'text-xs sm:text-[11px]'
+                              : 'text-xs'
                         }`}
                       >
                         {owner.bio}
@@ -194,37 +194,37 @@ export function AboutPage() {
           Mission, Vision & Core Values
         </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4">
-          <div className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-3 sm:p-5 min-w-0 lg:text-center">
-            <span className="text-[9px] sm:text-xs font-semibold text-[#C5A15A] tabular-nums">01.</span>
-            <h3 className="font-serif text-xs sm:text-base font-semibold text-[#102B46] mt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-4 sm:p-5 min-w-0 lg:text-center">
+            <span className="text-xs font-semibold text-[#C5A15A] tabular-nums">01.</span>
+            <h3 className="font-serif text-base font-semibold text-[#102B46] mt-1">
               Our Mission
             </h3>
-            <p className="text-[10px] sm:text-xs text-[#5A6B7B] mt-1 leading-snug line-clamp-3">
+            <p className="text-xs text-[#5A6B7B] mt-1 leading-relaxed">
               Connect clients with suitable properties in Ghana through honest communication and clear guidance.
             </p>
           </div>
-          <div className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-3 sm:p-5 min-w-0 lg:text-center">
-            <span className="text-[9px] sm:text-xs font-semibold text-[#C5A15A] tabular-nums">02.</span>
-            <h3 className="font-serif text-xs sm:text-base font-semibold text-[#102B46] mt-1">
+          <div className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-4 sm:p-5 min-w-0 lg:text-center">
+            <span className="text-xs font-semibold text-[#C5A15A] tabular-nums">02.</span>
+            <h3 className="font-serif text-base font-semibold text-[#102B46] mt-1">
               Our Vision
             </h3>
-            <p className="text-[10px] sm:text-xs text-[#5A6B7B] mt-1 leading-snug line-clamp-3">
+            <p className="text-xs text-[#5A6B7B] mt-1 leading-relaxed">
               Set a dependable standard where local and diaspora buyers decide with clarity and verified facts.
             </p>
           </div>
-          <div className="col-span-2 sm:col-span-1 bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-3 sm:p-5 min-w-0 lg:text-center">
-            <span className="text-[9px] sm:text-xs font-semibold text-[#C5A15A] tabular-nums">03.</span>
-            <h3 className="font-serif text-xs sm:text-base font-semibold text-[#102B46] mt-1">
+          <div className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-4 sm:p-5 min-w-0 lg:text-center">
+            <span className="text-xs font-semibold text-[#C5A15A] tabular-nums">03.</span>
+            <h3 className="font-serif text-base font-semibold text-[#102B46] mt-1">
               Transparency
             </h3>
-            <p className="text-[10px] sm:text-xs text-[#5A6B7B] mt-1 leading-snug line-clamp-3">
+            <p className="text-xs text-[#5A6B7B] mt-1 leading-relaxed">
               Clear distinction between confirmed details and items pending independent review.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           {[
             {
               num: '04.',
@@ -244,13 +244,13 @@ export function AboutPage() {
           ].map((val) => (
             <div
               key={val.num}
-              className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-2.5 sm:p-5 min-w-0 lg:text-center"
+              className="bg-[#F4F6F8]/70 border border-[#E2E7EC] rounded-lg p-4 sm:p-5 min-w-0 lg:text-center"
             >
-              <span className="text-[9px] sm:text-xs font-semibold text-[#C5A15A] tabular-nums">{val.num}</span>
-              <h3 className="font-serif text-[11px] sm:text-base font-semibold text-[#102B46] mt-1 leading-snug">
+              <span className="text-xs font-semibold text-[#C5A15A] tabular-nums">{val.num}</span>
+              <h3 className="font-serif text-base font-semibold text-[#102B46] mt-1 leading-snug">
                 {val.title}
               </h3>
-              <p className="text-[9px] sm:text-xs text-[#5A6B7B] mt-1 leading-snug line-clamp-3">
+              <p className="text-xs text-[#5A6B7B] mt-1 leading-relaxed">
                 {val.desc}
               </p>
             </div>

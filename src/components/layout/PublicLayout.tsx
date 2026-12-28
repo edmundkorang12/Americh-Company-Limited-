@@ -68,7 +68,7 @@ export function PublicLayout({ settings, children }: PublicLayoutProps) {
   const liHref = safeExternalHref(settings.linkedinUrl);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#263746]">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-white text-[#263746]">
       {/* Strict 3-Zone Top Bar Contract — overlays hero cleanly on Home */}
       <header
         className={`${
@@ -79,7 +79,7 @@ export function PublicLayout({ settings, children }: PublicLayoutProps) {
             : 'bg-white/95 backdrop-blur border-b border-[#E2E7EC]'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 lg:h-[74px] flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 lg:h-[74px] flex items-center justify-between gap-3 sm:gap-8">
           <Link to="/" className="whitespace-nowrap shrink-0 focus:outline-none">
             <AmerichLogo tone={overlayHeader ? 'light' : 'dark'} />
           </Link>
@@ -138,7 +138,7 @@ export function PublicLayout({ settings, children }: PublicLayoutProps) {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#E2E7EC] bg-white px-5 py-4 space-y-1">
+          <div className="md:hidden border-t border-[#E2E7EC] bg-white px-4 py-4 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto shadow-lg">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.to}
@@ -171,7 +171,7 @@ export function PublicLayout({ settings, children }: PublicLayoutProps) {
         )}
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 min-w-0">{children}</main>
 
       {/* Editorial Footer */}
       <footer className="bg-[#0B1E32] text-white/85 border-t border-white/10">

@@ -309,7 +309,7 @@ export function AboutOwnersEditor({ onLoggedOut }: AboutOwnersEditorProps) {
                             <UserRound className="w-8 h-8 text-white/30" />
                           )}
                         </div>
-                        <div className="flex-1 sm:flex-none flex flex-col gap-2">
+                        <div className="flex-1 min-w-0 sm:flex-none flex flex-col gap-2">
                           <label
                             className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[#C5A15A]/15 hover:bg-[#C5A15A]/25 text-[#C5A15A] border border-[#C5A15A]/30 cursor-pointer transition-colors ${
                               isUploading ? 'opacity-60 pointer-events-none' : ''

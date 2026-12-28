@@ -86,15 +86,15 @@ export function InspectionPage({ settings }: InspectionPageProps) {
   const todayStr = new Date().toISOString().slice(0, 10);
 
   return (
-    <div className="max-w-4xl mx-auto px-5 sm:px-8 py-14 lg:py-20">
-      <div className="mb-10">
+    <div className="max-w-4xl mx-auto px-4 sm:px-8 py-10 lg:py-20">
+      <div className="mb-8 sm:mb-10">
         <p className="text-xs font-semibold text-[#8F6F2E] tracking-wide mb-2">
           Property Viewing
         </p>
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#102B46]">
+        <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#102B46]">
           Request a Property Inspection
         </h1>
-        <p className="mt-3 text-base text-[#5A6B7B] max-w-2xl">
+        <p className="mt-3 text-sm sm:text-base text-[#5A6B7B] max-w-2xl">
           Every valid inspection request is saved directly to our scheduling desk before you optionally continue to WhatsApp for faster confirmation.
         </p>
       </div>
@@ -139,7 +139,7 @@ export function InspectionPage({ settings }: InspectionPageProps) {
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="bg-white border border-[#E2E7EC] rounded-2xl p-6 sm:p-10 space-y-6"
+          className="bg-white border border-[#E2E7EC] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-5 sm:space-y-6"
         >
           {error && (
             <div className="p-3.5 bg-red-50 border border-red-200 text-red-800 rounded-md text-sm">
@@ -263,9 +263,9 @@ export function InspectionPage({ settings }: InspectionPageProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#102B46] hover:bg-[#193E63] text-white text-sm font-medium rounded-md transition-colors disabled:opacity-60 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#102B46] hover:bg-[#193E63] text-white text-sm font-medium rounded-md transition-colors disabled:opacity-60 cursor-pointer"
           >
-            <Calendar className="w-4 h-4 text-[#C5A15A]" />
+            <Calendar className="w-4 h-4 text-[#C5A15A] shrink-0" />
             {submitting ? 'Saving Request...' : 'Submit Inspection Request'}
           </button>
         </form>

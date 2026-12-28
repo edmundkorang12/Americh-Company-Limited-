@@ -47,7 +47,7 @@ export function AdminOverviewPage({ onLoggedOut }: AdminOverviewPageProps) {
       headerAction={
         <Link
           to="/admin/properties/new"
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-xs font-semibold rounded-lg transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-xs font-semibold rounded-lg transition-colors whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           Add Property
@@ -70,10 +70,12 @@ export function AdminOverviewPage({ onLoggedOut }: AdminOverviewPageProps) {
           { label: 'Total Inquiries', value: stats?.totalInquiries ?? '—' },
           { label: 'New Inquiries', value: stats?.newInquiries ?? '—', accent: true },
           { label: 'Pending Inspections', value: stats?.pendingInspections ?? '—', accent: true },
-        ].map((metric) => (
+        ].map((metric, idx) => (
           <div
             key={metric.label}
-            className="min-w-0 bg-[#0A1A2B] border border-white/10 rounded-xl p-3.5 sm:p-4"
+            className={`min-w-0 bg-[#0A1A2B] border border-white/10 rounded-xl p-3.5 sm:p-4 ${
+              idx === 6 ? 'col-span-2 sm:col-span-1' : ''
+            }`}
           >
             <p className="text-[11px] sm:text-xs text-white/55 truncate">{metric.label}</p>
             <p

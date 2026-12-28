@@ -301,8 +301,8 @@ export function PropertiesPage() {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E2E7EC]">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-16">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 sm:pb-8 border-b border-[#E2E7EC]">
         <div>
           <p className="text-xs font-semibold text-[#8F6F2E] tracking-wide mb-2">
             Americh Co. Ltd Catalogue
@@ -315,11 +315,11 @@ export function PropertiesPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3 self-start md:self-auto">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="lg:hidden inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-[#102B46] border border-[#E2E7EC] rounded-md"
+            className="lg:hidden flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-4 text-sm font-medium text-[#102B46] border border-[#E2E7EC] rounded-md"
           >
             <SlidersHorizontal className="w-4 h-4" />
             Filters
@@ -331,7 +331,7 @@ export function PropertiesPage() {
             id="sort-select"
             value={sort}
             onChange={(e) => applyFilterUrl({ sort: e.target.value })}
-            className="h-10 px-3 text-sm bg-white text-[#102B46] border border-[#E2E7EC] rounded-md focus:border-[#102B46] outline-none"
+            className="flex-1 sm:flex-none h-10 px-3 text-sm bg-white text-[#102B46] border border-[#E2E7EC] rounded-md focus:border-[#102B46] outline-none"
           >
             <option value="newest">Sort: Newest</option>
             <option value="price_asc">Price: Low to High</option>
@@ -419,24 +419,24 @@ export function PropertiesPage() {
               </div>
 
               {totalPages > 1 && (
-                <div className="mt-10 flex items-center justify-center gap-3">
+                <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     disabled={page <= 1}
                     onClick={() => applyFilterUrl({ page: page - 1 })}
-                    className="inline-flex items-center gap-1 px-4 py-2 text-sm border border-[#E2E7EC] rounded-md text-[#102B46] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 px-3.5 sm:px-4 py-2 text-xs sm:text-sm border border-[#E2E7EC] rounded-md text-[#102B46] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     Previous
                   </button>
-                  <span className="text-sm text-[#5A6B7B] tabular-nums px-2">
+                  <span className="text-xs sm:text-sm text-[#5A6B7B] tabular-nums px-2">
                     Page {page} of {totalPages}
                   </span>
                   <button
                     type="button"
                     disabled={page >= totalPages}
                     onClick={() => applyFilterUrl({ page: page + 1 })}
-                    className="inline-flex items-center gap-1 px-4 py-2 text-sm border border-[#E2E7EC] rounded-md text-[#102B46] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 px-3.5 sm:px-4 py-2 text-xs sm:text-sm border border-[#E2E7EC] rounded-md text-[#102B46] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                   >
                     Next
                     <ChevronRight className="w-4 h-4" />

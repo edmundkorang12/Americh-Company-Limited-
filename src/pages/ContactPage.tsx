@@ -60,29 +60,29 @@ export function ContactPage({ settings }: ContactPageProps) {
   const waHref = buildGeneralWhatsappUrl(settings.whatsappNumber);
 
   return (
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20">
-      <div className="max-w-2xl mb-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-20">
+      <div className="max-w-2xl mb-8 sm:mb-12">
         <p className="text-xs font-semibold text-[#8F6F2E] tracking-wide mb-2">
           Get In Touch
         </p>
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#102B46]">
+        <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#102B46]">
           Contact Americh Co. Ltd
         </h1>
-        <p className="mt-3 text-base text-[#5A6B7B]">
+        <p className="mt-3 text-sm sm:text-base text-[#5A6B7B]">
           Reach our real estate advisory team directly by phone, WhatsApp, or through the inquiry form below.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-        <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#0B1E32] text-white rounded-2xl p-8 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="lg:col-span-5 space-y-6 min-w-0">
+          <div className="bg-[#0B1E32] text-white rounded-2xl p-5 sm:p-8 space-y-5 sm:space-y-6">
             <div>
               <p className="text-xs text-[#C5A15A] mb-1">Direct Phone</p>
               <a
                 href={`tel:${settings.businessPhone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2.5 text-xl font-semibold text-white hover:text-[#C5A15A] tabular-nums"
+                className="inline-flex items-center gap-2.5 text-lg sm:text-xl font-semibold text-white hover:text-[#C5A15A] tabular-nums break-all"
               >
-                <Phone className="w-5 h-5 text-[#C5A15A]" />
+                <Phone className="w-5 h-5 text-[#C5A15A] shrink-0" />
                 {settings.businessPhone}
               </a>
             </div>
@@ -92,9 +92,9 @@ export function ContactPage({ settings }: ContactPageProps) {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-xl font-semibold text-white hover:text-[#C5A15A] tabular-nums"
+                className="inline-flex items-center gap-2.5 text-lg sm:text-xl font-semibold text-white hover:text-[#C5A15A] tabular-nums break-all"
               >
-                <MessageCircle className="w-5 h-5 text-[#C5A15A]" />
+                <MessageCircle className="w-5 h-5 text-[#C5A15A] shrink-0" />
                 {settings.whatsappNumber}
               </a>
             </div>
@@ -180,7 +180,7 @@ export function ContactPage({ settings }: ContactPageProps) {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="bg-white border border-[#E2E7EC] rounded-2xl p-6 sm:p-10 space-y-5"
+              className="bg-white border border-[#E2E7EC] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-5"
             >
               {error && (
                 <div className="p-3 bg-red-50 border border-red-200 text-red-800 rounded-md text-sm">
@@ -263,7 +263,7 @@ export function ContactPage({ settings }: ContactPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-7 py-3 bg-[#102B46] hover:bg-[#193E63] text-white text-sm font-medium rounded-md transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3 bg-[#102B46] hover:bg-[#193E63] text-white text-sm font-medium rounded-md transition-colors disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? 'Sending...' : 'Send Message'}
               </button>

@@ -164,7 +164,7 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
   return (
     <section
       aria-label="Americh Estates Featured Architecture"
-      className="relative h-[100svh] min-h-[560px] max-h-[860px] w-full overflow-hidden bg-[#06111D]"
+      className="relative h-[100svh] min-h-[540px] max-h-[860px] w-full overflow-hidden bg-[#06111D]"
     >
       {/* Layered Base + Incoming Image: previous stays solid underneath while new fades smoothly on top */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -203,8 +203,8 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
       </div>
 
       {/* Minimal Editorial Foreground Overlay */}
-      <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 pt-24 pb-7 sm:pb-10 flex flex-col justify-end pointer-events-none">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+      <div className="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-8 pt-20 sm:pt-24 pb-6 sm:pb-10 flex flex-col justify-end pointer-events-none">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5">
           {/* Lower-left Changing Headline + Supporting Copy + Compact 50px CTAs */}
           <div className="max-w-xl pointer-events-auto">
             <motion.p
@@ -232,18 +232,18 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
               </p>
             </motion.div>
 
-            {/* Compact side-by-side buttons on the same horizontal line with 50px radius */}
-            <div className="mt-5 flex flex-row flex-nowrap items-center gap-2.5">
+            {/* Compact side-by-side buttons that wrap gracefully only on ultra-narrow phones */}
+            <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-2.5">
               <Link
                 to="/properties"
-                className="inline-flex items-center justify-center gap-1.5 bg-[#C5A15A] hover:bg-[#B08E48] text-[#0B1E32] font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-[50px] transition-colors duration-200 whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 bg-[#C5A15A] hover:bg-[#B08E48] text-[#0B1E32] font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-[50px] transition-colors duration-200 whitespace-nowrap shrink-0"
               >
                 Explore Properties
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-1.5 bg-[#06111D]/55 hover:bg-[#06111D]/85 text-white border border-white/40 font-medium text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-[50px] transition-colors duration-200 whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 bg-[#06111D]/55 hover:bg-[#06111D]/85 text-white border border-white/40 font-medium text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-[50px] transition-colors duration-200 whitespace-nowrap shrink-0"
               >
                 Contact Us
               </Link>
@@ -262,7 +262,7 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
               {activeScene.label}
             </motion.p>
 
-            <div className="flex flex-nowrap items-center justify-between sm:justify-end gap-3 sm:gap-3.5 w-full sm:w-auto max-w-full">
+            <div className="flex flex-wrap items-center justify-between sm:justify-end gap-x-2.5 gap-y-2.5 sm:gap-3.5 w-full sm:w-auto max-w-full">
               <div className="flex items-center gap-1 sm:gap-1.5 shrink-0" role="tablist" aria-label="Hero slides">
                 {HERO_SCENES.map((scene, idx) => (
                   <button
@@ -313,7 +313,7 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.97 }}
                       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute bottom-full right-0 mb-2.5 w-56 sm:w-64 bg-white text-[#102B46] rounded-2xl p-3.5 shadow-[0_14px_38px_rgba(6,17,29,0.35)] border border-[#E2E7EC] z-30"
+                      className="absolute bottom-full right-0 mb-2.5 w-56 max-w-[calc(100vw-2rem)] sm:w-64 bg-white text-[#102B46] rounded-2xl p-3.5 shadow-[0_14px_38px_rgba(6,17,29,0.35)] border border-[#E2E7EC] z-30"
                     >
                       <p className="text-[11px] sm:text-xs text-[#263746] leading-relaxed italic">
                         &ldquo;{hoveredItem.quote}&rdquo;

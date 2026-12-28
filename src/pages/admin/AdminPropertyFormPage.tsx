@@ -351,7 +351,7 @@ export function AdminPropertyFormPage({
           )}
 
           {/* Core Details */}
-          <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-5 sm:p-6 space-y-5">
+          <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 sm:p-6 space-y-5">
             <h2 className="font-sans text-sm font-semibold text-[#C5A15A]">
               Listing Information
             </h2>
@@ -474,7 +474,7 @@ export function AdminPropertyFormPage({
           </section>
 
           {/* Optional Specs & Amenities */}
-          <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-5 sm:p-6 space-y-5">
+          <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 sm:p-6 space-y-5">
             <h2 className="font-sans text-sm font-semibold text-[#C5A15A]">
               Specifications & Amenities (Optional)
             </h2>
@@ -571,7 +571,7 @@ export function AdminPropertyFormPage({
           </section>
 
           {/* Status & Publishing Controls */}
-          <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-5 sm:p-6 space-y-5">
+          <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 sm:p-6 space-y-5">
             <h2 className="font-sans text-sm font-semibold text-[#C5A15A]">
               Status & Visibility
             </h2>
@@ -636,7 +636,7 @@ export function AdminPropertyFormPage({
           </section>
 
           {/* Direct Device Image Upload & Gallery Manager */}
-          <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-5 sm:p-6 space-y-5">
+          <section className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="font-sans text-sm font-semibold text-[#C5A15A]">
@@ -667,7 +667,7 @@ export function AdminPropertyFormPage({
                   type="button"
                   disabled={uploading}
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-xs font-semibold rounded-lg cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-xs font-semibold rounded-lg cursor-pointer disabled:opacity-60 whitespace-nowrap"
                 >
                   <ImagePlus className="w-4 h-4" />
                   {uploading ? uploadProgressText || 'Uploading...' : 'Upload Images'}
@@ -686,7 +686,7 @@ export function AdminPropertyFormPage({
                 <p className="text-xs text-white/45 mt-1">Supports multiple image selection on phone, tablet, or desktop</p>
               </button>
             ) : (
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 {images.map((img, idx) => (
                   <div
                     key={img.id}
@@ -702,7 +702,7 @@ export function AdminPropertyFormPage({
                         </span>
                       )}
                     </div>
-                    <div className="p-2.5 flex items-center justify-between gap-1">
+                    <div className="p-2.5 flex flex-wrap items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1">
                         <button
                           type="button"

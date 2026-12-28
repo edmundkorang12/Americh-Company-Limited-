@@ -72,42 +72,42 @@ export function InvestmentsPage({ settings }: InvestmentsPageProps) {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-20">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-20 space-y-12 lg:space-y-20">
       {/* Header Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-        <div className="lg:col-span-6 flex flex-col justify-center">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <div className="lg:col-span-6 flex flex-col justify-center min-w-0">
           <p className="text-xs font-semibold text-[#8F6F2E] tracking-wide mb-2">
             Investment Advisory
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#102B46] leading-tight">
+          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#102B46] leading-tight">
             Disciplined Property Acquisition for Local & Diaspora Investors
           </h1>
-          <p className="mt-5 text-base text-[#5A6B7B] leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#5A6B7B] leading-relaxed">
             Americh Co. Ltd helps business owners, Nigerian residents in Ghana, diaspora professionals, and international buyers evaluate residential, commercial, and land opportunities in Ghana.
           </p>
-          <p className="mt-3 text-sm text-[#5A6B7B] leading-relaxed">
+          <p className="mt-3 text-xs sm:text-sm text-[#5A6B7B] leading-relaxed">
             Important disclosure: Real estate markets carry risk. We do not guarantee financial returns, rental yields, or appreciation rates — our role is clear information, accompanied inspections, and encouraging independent legal verification before every commitment.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 sm:mt-8 flex flex-wrap gap-3">
             <a
               href="#consultation-form"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#102B46] hover:bg-[#193E63] text-white text-sm font-medium rounded-md transition-colors"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 bg-[#102B46] hover:bg-[#193E63] text-white text-sm font-medium rounded-md transition-colors whitespace-nowrap"
             >
               Request Consultation
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-[#E2E7EC] hover:border-[#C5A15A] text-[#102B46] text-sm font-medium rounded-md transition-colors"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 border border-[#E2E7EC] hover:border-[#C5A15A] text-[#102B46] text-sm font-medium rounded-md transition-colors whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4 text-[#C5A15A]" />
+              <MessageCircle className="w-4 h-4 text-[#C5A15A] shrink-0" />
               WhatsApp Advisory
             </a>
           </div>
         </div>
-        <div className="lg:col-span-6 rounded-xl overflow-hidden min-h-[360px]">
+        <div className="lg:col-span-6 rounded-xl overflow-hidden min-h-[240px] sm:min-h-[360px]">
           <SmartImage
             src="/src/assets/images/prop_osu_commercial_1798306519818.jpg"
             alt="Modern commercial real estate building"
@@ -117,31 +117,31 @@ export function InvestmentsPage({ settings }: InvestmentsPageProps) {
       </section>
 
       {/* Diaspora Investor Information */}
-      <section className="grid grid-cols-3 gap-2.5 sm:gap-6 py-8 sm:py-12 border-y border-[#E2E7EC]">
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 py-8 sm:py-12 border-y border-[#E2E7EC]">
         <div className="min-w-0">
-          <Globe2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#C5A15A] mb-2" />
-          <h2 className="font-serif text-xs sm:text-xl font-semibold text-[#102B46] leading-snug">
+          <Globe2 className="w-5 h-5 text-[#C5A15A] mb-2" />
+          <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#102B46] leading-snug">
             Remote Buyers
           </h2>
-          <p className="mt-1 sm:mt-2 text-[9px] sm:text-sm text-[#5A6B7B] leading-snug line-clamp-3">
+          <p className="mt-1.5 sm:mt-2 text-sm text-[#5A6B7B] leading-relaxed">
             Clear property briefs, photos, and coordinated viewing schedules before travel.
           </p>
         </div>
         <div className="min-w-0">
-          <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-[#C5A15A] mb-2" />
-          <h2 className="font-serif text-xs sm:text-xl font-semibold text-[#102B46] leading-snug">
+          <ShieldCheck className="w-5 h-5 text-[#C5A15A] mb-2" />
+          <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#102B46] leading-snug">
             Verification Focus
           </h2>
-          <p className="mt-1 sm:mt-2 text-[9px] sm:text-sm text-[#5A6B7B] leading-snug line-clamp-3">
+          <p className="mt-1.5 sm:mt-2 text-sm text-[#5A6B7B] leading-relaxed">
             Independent legal, title, and survey checks encouraged before commitment.
           </p>
         </div>
         <div className="min-w-0">
-          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#C5A15A] mb-2" />
-          <h2 className="font-serif text-xs sm:text-xl font-semibold text-[#102B46] leading-snug">
+          <ArrowRight className="w-5 h-5 text-[#C5A15A] mb-2" />
+          <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#102B46] leading-snug">
             Ongoing Oversight
           </h2>
-          <p className="mt-1 sm:mt-2 text-[9px] sm:text-sm text-[#5A6B7B] leading-snug line-clamp-3">
+          <p className="mt-1.5 sm:mt-2 text-sm text-[#5A6B7B] leading-relaxed">
             Property management and tenant coordination for non-resident owners.
           </p>
         </div>
@@ -167,13 +167,13 @@ export function InvestmentsPage({ settings }: InvestmentsPageProps) {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 animate-pulse">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5 animate-pulse">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-44 sm:h-72 bg-[#F4F6F8] rounded-lg" />
+              <div key={n} className="h-52 sm:h-72 bg-[#F4F6F8] rounded-lg" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
             {opportunities.map((prop) => (
               <PropertyCard key={prop.id} property={prop} />
             ))}
@@ -182,7 +182,7 @@ export function InvestmentsPage({ settings }: InvestmentsPageProps) {
       </section>
 
       {/* Consultation Form */}
-      <section id="consultation-form" className="grid grid-cols-1 lg:grid-cols-12 gap-10 bg-[#F4F6F8] border border-[#E2E7EC] rounded-2xl p-8 sm:p-12">
+      <section id="consultation-form" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 bg-[#F4F6F8] border border-[#E2E7EC] rounded-2xl p-5 sm:p-8 lg:p-12">
         <div className="lg:col-span-5">
           <p className="text-xs font-semibold text-[#8F6F2E] tracking-wide mb-2">
             Start a Conversation
@@ -295,7 +295,7 @@ export function InvestmentsPage({ settings }: InvestmentsPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-7 py-3 bg-[#102B46] hover:bg-[#193E63] text-white text-sm font-medium rounded-md transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3 bg-[#102B46] hover:bg-[#193E63] text-white text-sm font-medium rounded-md transition-colors disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? 'Submitting...' : 'Submit Consultation Request'}
               </button>

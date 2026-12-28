@@ -100,7 +100,7 @@ export function AdminPropertiesPage({ onLoggedOut }: AdminPropertiesPageProps) {
       headerAction={
         <Link
           to="/admin/properties/new"
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-xs font-semibold rounded-lg transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-[#C5A15A] hover:bg-[#B08E48] text-[#091828] text-xs font-semibold rounded-lg transition-colors whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           Add Property
@@ -109,7 +109,7 @@ export function AdminPropertiesPage({ onLoggedOut }: AdminPropertiesPageProps) {
     >
       {/* Toolbar styled after admin_f4bee3a0.jpg in Deep Navy + Champagne Gold */}
       <div className="bg-[#0A1A2B] border border-white/10 rounded-xl p-3 sm:p-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="relative flex-1 max-w-md">
+        <div className="relative flex-1 w-full lg:max-w-md">
           <Search className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -220,7 +220,7 @@ export function AdminPropertiesPage({ onLoggedOut }: AdminPropertiesPageProps) {
                     )}
                   </div>
 
-                  <div className="mt-auto pt-3 flex items-center justify-between gap-2">
+                  <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
@@ -280,7 +280,7 @@ export function AdminPropertiesPage({ onLoggedOut }: AdminPropertiesPageProps) {
             <p className="text-sm text-white/70">
               Are you sure you want to permanently remove <strong>{deleteTarget.title}</strong> and clean up any unreferenced uploaded photos?
             </p>
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}

@@ -98,7 +98,7 @@ export function AdminLoginPage({
   const activeSlide = LOGIN_SLIDES[slideIdx];
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden bg-[#091828] flex items-stretch">
+    <div className="min-h-screen w-full relative overflow-x-hidden overflow-y-auto bg-[#091828] flex items-stretch">
       {/* Full-bleed architectural background */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence mode="wait">
@@ -201,7 +201,7 @@ export function AdminLoginPage({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-full max-w-xl mx-auto lg:max-w-none bg-white text-[#102B46] rounded-[28px] shadow-[0_24px_70px_rgba(6,17,29,0.45)] px-7 py-10 sm:px-11 sm:py-12 xl:px-14 flex flex-col justify-center"
+            className="w-full h-full max-w-xl mx-auto lg:max-w-none bg-white text-[#102B46] rounded-2xl sm:rounded-[28px] shadow-[0_24px_70px_rgba(6,17,29,0.45)] px-5 py-7 sm:px-11 sm:py-12 xl:px-14 flex flex-col justify-center"
           >
             <div className="w-full max-w-md mx-auto">
               <h1 className="font-serif text-3xl sm:text-[2.2rem] font-semibold text-[#0B1E32] tracking-tight">
@@ -277,9 +277,9 @@ export function AdminLoginPage({
                   </div>
                 )}
 
-                <div className="flex items-center justify-between gap-3 text-xs text-[#5A6B7B]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6B7B]">
                   <span className="inline-flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#C5A15A]" />
+                    <ShieldCheck className="w-4 h-4 text-[#C5A15A] shrink-0" />
                     Password-only admin access
                   </span>
                   <span className="text-[#8A99A8]">HTTP-only session</span>

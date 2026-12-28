@@ -119,7 +119,7 @@ export function AdminInspectionsPage({ onLoggedOut }: AdminInspectionsPageProps)
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-[#0A1A2B] border border-white/10 rounded-xl p-5 space-y-4"
+              className="bg-[#0A1A2B] border border-white/10 rounded-xl p-4 sm:p-5 space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1 min-w-0 flex-1">
