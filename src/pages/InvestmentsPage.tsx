@@ -111,6 +111,8 @@ export function InvestmentsPage({ settings }: InvestmentsPageProps) {
           <SmartImage
             src="/src/assets/images/prop_osu_commercial_1798306519818.jpg"
             alt="Modern commercial real estate building"
+            priority
+            sizes="(max-width: 1023px) 100vw, 50vw"
             className="w-full h-full object-cover"
           />
         </div>
@@ -174,8 +176,13 @@ export function InvestmentsPage({ settings }: InvestmentsPageProps) {
           </div>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
-            {opportunities.map((prop) => (
-              <PropertyCard key={prop.id} property={prop} />
+            {opportunities.map((prop, idx) => (
+              <PropertyCard
+                key={prop.id}
+                property={prop}
+                priority={idx < 2}
+                sizes="(max-width: 1023px) 48vw, 31vw"
+              />
             ))}
           </div>
         )}

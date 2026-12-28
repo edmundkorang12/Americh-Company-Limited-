@@ -413,8 +413,13 @@ export function PropertiesPage() {
           ) : (
             <>
               <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
-                {items.map((property) => (
-                  <PropertyCard key={property.id} property={property} />
+                {items.map((property, idx) => (
+                  <PropertyCard
+                    key={property.id}
+                    property={property}
+                    priority={idx < 4}
+                    sizes="(max-width: 1023px) 48vw, 31vw"
+                  />
                 ))}
               </div>
 

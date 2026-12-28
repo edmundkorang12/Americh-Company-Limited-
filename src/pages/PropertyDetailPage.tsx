@@ -163,7 +163,9 @@ export function PropertyDetailPage({ slug, settings }: PropertyDetailPageProps) 
           <SmartImage
             src={activeImage?.path}
             alt={activeImage?.alt || property.title}
+            priority
             loading="eager"
+            sizes="(max-width: 1023px) 100vw, 75vw"
             fallbackLabel={property.title}
             className="w-full h-full object-cover"
           />
@@ -201,7 +203,13 @@ export function PropertyDetailPage({ slug, settings }: PropertyDetailPageProps) 
               }`}
               aria-label={`View photograph ${idx + 1}`}
             >
-              <SmartImage src={img.path} alt={img.alt} className="w-full h-full object-cover" />
+              <SmartImage
+                src={img.path}
+                alt={img.alt}
+                loading={idx < 4 ? 'eager' : 'lazy'}
+                sizes="112px"
+                className="w-full h-full object-cover"
+              />
             </button>
           ))}
         </div>

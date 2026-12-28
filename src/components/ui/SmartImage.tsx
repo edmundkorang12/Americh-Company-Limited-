@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Building2 } from 'lucide-react';
+import { getWebpSrcSet } from '../../lib/imageSrc.ts';
 
 interface SmartImageProps {
   src?: string | null;
   alt: string;
   className?: string;
   loading?: 'lazy' | 'eager';
+  priority?: boolean;
+  sizes?: string;
   fallbackLabel?: string;
 }
 
@@ -14,9 +17,23 @@ export function SmartImage({
   alt,
   className = 'w-full h-full object-cover',
   loading = 'lazy',
+  priority = false,
+  sizes = '(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 33vw',
   fallbackLabel,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    setFailed(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
 
   if (!src || failed) {
     return (
@@ -33,14 +50,33 @@ export function SmartImage({
     );
   }
 
-  return (
+  const webpSrcSet = getWebpSrcSet(src);
+  const effectiveLoading = priority ? 'eager' : loading;
+  const imgClass = `${className} ${loaded || priority ? 'opacity-100' : 'opacity-0 transition-opacity duration-300'}`;
+
+  const imgEl = (
     <img
+      ref={imgRef}
       src={src}
       alt={alt}
-      loading={loading}
+      loading={effectiveLoading}
+      decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : undefined}
       referrerPolicy="no-referrer"
+      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
-      className={className}
+      className={imgClass}
     />
   );
+
+  if (webpSrcSet) {
+    return (
+      <picture className="contents">
+        <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
+        {imgEl}
+      </picture>
+    );
+  }
+
+  return imgEl;
 }

@@ -6,9 +6,15 @@ import { SmartImage } from '../ui/SmartImage.tsx';
 
 interface PropertyCardProps {
   property: Property;
+  priority?: boolean;
+  sizes?: string;
 }
 
-export function PropertyCard({ property }: PropertyCardProps) {
+export function PropertyCard({
+  property,
+  priority = false,
+  sizes = '(max-width: 1023px) 48vw, 31vw',
+}: PropertyCardProps) {
   const primaryImage =
     property.images.find((i) => i.isPrimary) || property.images[0] || null;
   const priceSuffix =
@@ -23,10 +29,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
       to={`/properties/${property.slug}`}
       className="group flex flex-col h-full min-w-0 bg-white border border-[#E2E7EC] rounded-lg overflow-hidden hover:border-[#C5A15A]/70 transition-colors duration-200"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F6F8]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E9EEF3]">
         <SmartImage
           src={primaryImage?.path}
           alt={primaryImage?.alt || property.title}
+          priority={priority}
+          loading={priority ? 'eager' : 'lazy'}
+          sizes={sizes}
           fallbackLabel={property.title}
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />

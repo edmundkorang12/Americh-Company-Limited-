@@ -206,12 +206,16 @@ export function HomePage({ settings }: HomePageProps) {
           </div>
         ) : (
           <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-3 lg:gap-5">
-            {featured.map((property) => (
+            {featured.map((property, idx) => (
               <div
                 key={property.id}
                 className="w-[calc(50%-6px)] sm:w-[calc(50%-8px)] lg:w-auto shrink-0 snap-start flex flex-col"
               >
-                <PropertyCard property={property} />
+                <PropertyCard
+                  property={property}
+                  priority={idx < 2}
+                  sizes="(max-width: 1023px) 48vw, 31vw"
+                />
               </div>
             ))}
           </div>
@@ -225,7 +229,7 @@ export function HomePage({ settings }: HomePageProps) {
             Property Categories
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-5">
-            {CATEGORY_TILES.map((cat) => (
+            {CATEGORY_TILES.map((cat, idx) => (
               <Link
                 key={cat.name}
                 to={`/properties?category=${encodeURIComponent(cat.name)}`}
@@ -235,6 +239,8 @@ export function HomePage({ settings }: HomePageProps) {
                   <SmartImage
                     src={cat.image}
                     alt={cat.name}
+                    loading={idx < 4 ? 'eager' : 'lazy'}
+                    sizes="(max-width: 639px) 48vw, 31vw"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -269,7 +275,7 @@ export function HomePage({ settings }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
-            {services.slice(0, 6).map((srv) => (
+            {services.slice(0, 6).map((srv, idx) => (
               <Link
                 key={srv.id}
                 to={`/services#${srv.slug}`}
@@ -279,6 +285,8 @@ export function HomePage({ settings }: HomePageProps) {
                   <SmartImage
                     src={getServiceImage(srv.slug)}
                     alt={srv.title}
+                    loading={idx < 4 ? 'eager' : 'lazy'}
+                    sizes="(max-width: 1023px) 48vw, 31vw"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -303,6 +311,7 @@ export function HomePage({ settings }: HomePageProps) {
             <SmartImage
               src={INVEST_IMG}
               alt="Serviced residential land plot in Aburi"
+              sizes="(max-width: 639px) 100vw, 50vw"
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>

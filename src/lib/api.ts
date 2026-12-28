@@ -19,6 +19,23 @@ export function setMemoryAdminToken(token: string | null) {
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
 
+const publicCache = new Map<string, { data: unknown; expiresAt: number }>();
+const PUBLIC_CACHE_TTL_MS = 60_000;
+
+function clearPublicCache() {
+  publicCache.clear();
+}
+
+async function cachedPublicGet<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
+  const hit = publicCache.get(key);
+  if (hit && hit.expiresAt > Date.now()) {
+    return hit.data as T;
+  }
+  const data = await fetcher();
+  publicCache.set(key, { data, expiresAt: Date.now() + PUBLIC_CACHE_TTL_MS });
+  return data;
+}
+
 function resolveApiUrl(url: string): string {
   if (!API_BASE || /^https?:\/\//i.test(url)) return url;
   return `${API_BASE}${url.startsWith('/') ? url : `/${url}`}`;
@@ -72,6 +89,9 @@ async function apiRequest<T>(
     error.status = response.status;
     throw error;
   }
+  if (isAdmin && options.method && options.method.toUpperCase() !== 'GET') {
+    clearPublicCache();
+  }
   return data as T;
 }
 
@@ -86,22 +106,30 @@ export interface PropertyListResponse {
 
 export const api = {
   getSettings: () => apiRequest<SiteSettings>('/api/settings'),
-  getServices: () => apiRequest<ServiceItem[]>('/api/services'),
-  getTestimonials: () => apiRequest<Testimonial[]>('/api/testimonials'),
-  getOwners: () => apiRequest<AboutOwner[]>('/api/owners'),
+  getServices: () =>
+    cachedPublicGet('services', () => apiRequest<ServiceItem[]>('/api/services')),
+  getTestimonials: () =>
+    cachedPublicGet('testimonials', () => apiRequest<Testimonial[]>('/api/testimonials')),
+  getOwners: () =>
+    cachedPublicGet('owners', () => apiRequest<AboutOwner[]>('/api/owners')),
   getProperties: (params: Record<string, string | number | boolean | undefined> = {}) => {
     const qs = new URLSearchParams();
-    Object.entries(params).forEach(([k, v]) => {
-      if (v !== undefined && v !== '' && v !== 'All') {
-        qs.set(k, String(v));
-      }
-    });
-    return apiRequest<PropertyListResponse>(`/api/properties?${qs.toString()}`);
+    Object.entries(params)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .forEach(([k, v]) => {
+        if (v !== undefined && v !== '' && v !== 'All') {
+          qs.set(k, String(v));
+        }
+      });
+    const url = `/api/properties?${qs.toString()}`;
+    return cachedPublicGet(url, () => apiRequest<PropertyListResponse>(url));
   },
-  getPropertyBySlug: (slug: string) =>
-    apiRequest<{ property: Property; similar: Property[] }>(
-      `/api/properties/${encodeURIComponent(slug)}`
-    ),
+  getPropertyBySlug: (slug: string) => {
+    const url = `/api/properties/${encodeURIComponent(slug)}`;
+    return cachedPublicGet(url, () =>
+      apiRequest<{ property: Property; similar: Property[] }>(url)
+    );
+  },
   submitInquiry: (payload: {
     name: string;
     phone: string;

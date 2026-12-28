@@ -98,6 +98,8 @@ export function AboutPage() {
           <SmartImage
             src="/src/assets/images/prop_east_legon_townhouse_1798306520313.jpg"
             alt="Contemporary residential development architecture"
+            priority
+            sizes="(max-width: 1023px) 100vw, 50vw"
             className="w-full h-full object-cover"
           />
         </div>
@@ -133,6 +135,8 @@ export function AboutPage() {
                       key={owner.image || `empty-${owner.id}`}
                       src={owner.image}
                       alt={`${owner.name}, ${owner.role}`}
+                      loading="eager"
+                      sizes="(max-width: 639px) 280px, 320px"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>

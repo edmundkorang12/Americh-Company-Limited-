@@ -45,16 +45,19 @@ export function ServicesPage() {
         </div>
       ) : (
         <div className="mt-6 space-y-3 sm:space-y-4">
-          {services.map((srv) => (
+          {services.map((srv, idx) => (
             <article
               key={srv.id}
               id={srv.slug}
               className="flex flex-row items-stretch bg-white border border-[#E2E7EC] rounded-xl overflow-hidden hover:border-[#C5A15A]/60 transition-colors"
             >
-              <div className="relative w-28 sm:w-44 md:w-56 shrink-0 bg-[#F4F6F8] overflow-hidden">
+              <div className="relative w-28 sm:w-44 md:w-56 shrink-0 bg-[#E9EEF3] overflow-hidden">
                 <SmartImage
                   src={getServiceImage(srv.slug)}
                   alt={srv.title}
+                  priority={idx < 2}
+                  loading={idx < 4 ? 'eager' : 'lazy'}
+                  sizes="(max-width: 639px) 112px, (max-width: 767px) 176px, 224px"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>

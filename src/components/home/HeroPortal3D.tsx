@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import { Link } from '../../lib/router.tsx';
+import { getPreferredWebpSrc, getWebpSrcSet } from '../../lib/imageSrc.ts';
 import type { SiteSettings, Testimonial } from '../../types/index.ts';
 
 interface PortalScene {
@@ -135,11 +136,12 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
   };
 
   useEffect(() => {
+    const targetWidth = typeof window !== 'undefined' && window.innerWidth <= 640 ? 480 : window.innerWidth <= 1024 ? 880 : 1280;
     const timer = window.setTimeout(() => {
       HERO_SCENES.slice(1).forEach((scene) => {
         const img = new Image();
         img.decoding = 'async';
-        img.src = scene.image;
+        img.src = getPreferredWebpSrc(scene.image, targetWidth) || scene.image;
       });
     }, 1200);
     return () => window.clearTimeout(timer);
@@ -168,29 +170,39 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
     >
       {/* Layered Base + Incoming Image: previous stays solid underneath while new fades smoothly on top */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <img
-          src={prevScene.image}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+        <picture className="contents">
+          {getWebpSrcSet(prevScene.image) && (
+            <source type="image/webp" srcSet={getWebpSrcSet(prevScene.image)!} sizes="100vw" />
+          )}
+          <img
+            src={prevScene.image}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        </picture>
 
-        <motion.img
-          key={`hero-img-${slideState.tick}-${activeScene.id}`}
-          src={activeScene.image}
-          alt={activeScene.label}
-          loading="eager"
-          decoding="async"
-          fetchPriority={slideState.tick === 0 ? 'high' : 'auto'}
-          referrerPolicy="no-referrer"
-          initial={slideState.tick === 0 ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: FADE_DURATION, ease: FADE_EASE }}
-          className="relative z-[1] w-full h-full object-cover object-center will-change-[opacity,transform]"
-        />
+        <picture className="contents">
+          {getWebpSrcSet(activeScene.image) && (
+            <source type="image/webp" srcSet={getWebpSrcSet(activeScene.image)!} sizes="100vw" />
+          )}
+          <motion.img
+            key={`hero-img-${slideState.tick}-${activeScene.id}`}
+            src={activeScene.image}
+            alt={activeScene.label}
+            loading="eager"
+            decoding={slideState.tick === 0 ? 'sync' : 'async'}
+            fetchPriority={slideState.tick === 0 ? 'high' : 'auto'}
+            referrerPolicy="no-referrer"
+            initial={slideState.tick === 0 ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: FADE_DURATION, ease: FADE_EASE }}
+            className="relative z-[1] w-full h-full object-cover object-center will-change-[opacity,transform]"
+          />
+        </picture>
 
         <div
           className="absolute inset-0 z-[2] bg-gradient-to-t from-[#06111D]/84 via-[#06111D]/18 to-[#06111D]/45"
@@ -355,8 +367,10 @@ export function HeroPortal3D({ settings, testimonials = [] }: HeroPortal3DProps)
                         }`}
                       >
                         <img
-                          src={item.image}
+                          src={getPreferredWebpSrc(item.image, 480) || item.image}
                           alt={item.name}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover object-top"
                         />
