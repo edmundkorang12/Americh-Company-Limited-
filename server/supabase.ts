@@ -63,7 +63,7 @@ export function getSupabaseConfig() {
     serviceRoleKey,
     bucket,
     adminKeyRole,
-    serviceRoleValid: Boolean(serviceRoleKey && adminKeyRole !== 'anon'),
+    serviceRoleValid: Boolean(serviceRoleKey && adminKeyRole === 'service_role'),
     publicEnabled: Boolean(url && (anonKey || serviceRoleKey)),
     adminEnabled: Boolean(url && serviceRoleKey),
   };
@@ -74,7 +74,7 @@ let cachedAdminClient: { key: string; client: SupabaseClient } | null = null;
 
 export function getSupabasePublic(): SupabaseClient | null {
   const cfg = getSupabaseConfig();
-  const key = cfg.serviceRoleKey || cfg.anonKey;
+  const key = cfg.anonKey || cfg.serviceRoleKey;
   if (!cfg.url || !key) return null;
   const cacheKey = `${cfg.url}:${key.slice(-8)}`;
   if (!cachedPublicClient || cachedPublicClient.key !== cacheKey) {

@@ -751,8 +751,15 @@ app.get('/api/admin/overview', requireAdmin, async (_req, res) => {
         sb.from('inspection_requests').select('*').order('created_at', { ascending: false }),
       ]);
       if (propsRes.error || inqRes.error || inspRes.error) {
-        const msg = propsRes.error?.message || inqRes.error?.message || inspRes.error?.message || 'Supabase query failed.';
-        res.status(500).json({ error: msg });
+        const firstErr = propsRes.error || inqRes.error || inspRes.error;
+        const msg = firstErr?.message || 'Supabase query failed.';
+        const isPermDenied =
+          firstErr?.code === '42501' || msg.toLowerCase().includes('permission denied');
+        res.status(isPermDenied ? 403 : 500).json({
+          error: isPermDenied
+            ? `${msg}. Run supabase/migrations/003_fix_table_permissions.sql in Supabase SQL Editor and confirm SUPABASE_SERVICE_ROLE_KEY on Render is your exact service_role / sb_secret_ key.`
+            : msg,
+        });
         return;
       }
       const properties = (propsRes.data || []).map((r) => mapPropertyRow(r as Record<string, unknown>, sb));
